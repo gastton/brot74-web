@@ -36,6 +36,7 @@ export async function GET(req: NextRequest) {
           focalX: p.focalX,
           focalY: p.focalY,
           imageScale: p.imageScale,
+          flourType: p.flourType,
           stock: available,
           hasStock: available === null ? true : available > 0,
         };
@@ -61,6 +62,7 @@ export async function GET(req: NextRequest) {
       focalX: p.focalX,
       focalY: p.focalY,
       imageScale: p.imageScale,
+      flourType: p.flourType,
       stock: null,
       hasStock: true,
     }))

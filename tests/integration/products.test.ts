@@ -91,3 +91,26 @@ describe("GET /api/products", () => {
     });
   });
 });
+
+// v73 · la tarjeta del flujo muestra la escala de harina: el endpoint devuelve flourType.
+describe("GET /api/products · flourType", () => {
+  it("devuelve el tipo de harina del producto, con y sin slotId", async () => {
+    const product = await createProduct({ flourType: "integral" });
+    const slot = await createDeliverySlot();
+    await createProductStock(product.id, slot.id, { totalStock: 5, reservedStock: 0 });
+
+    const sinSlot = await (await GET(getRequest())).json();
+    const conSlot = await (await GET(getRequest(`?slotId=${slot.id}`))).json();
+
+    expect(sinSlot[0].flourType).toBe("integral");
+    expect(conSlot[0].flourType).toBe("integral");
+  });
+
+  it("un producto sin tipo cargado devuelve flourType vacío (la tarjeta no muestra la escala)", async () => {
+    await createProduct();
+
+    const json = await (await GET(getRequest())).json();
+
+    expect(json[0].flourType).toBe("");
+  });
+});

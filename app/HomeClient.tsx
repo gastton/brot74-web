@@ -40,6 +40,7 @@ interface Product {
   focalX: number;
   focalY: number;
   imageScale: number;
+  flourType: string; // v73 · escala de harina en la tarjeta ("" = sin dato)
   stock: number | null;
   hasStock: boolean;
 }
@@ -391,7 +392,8 @@ function HomeContent({ landingStatus, mpCheckout }: { landingStatus: LandingStat
   /* ─── MENU VIEW ─────────────────────────────────────────── */
   if (view === "menu") {
     return (
-      <div className="min-h-screen bg-white">
+      // v73 · fondo gris claro para que se lean las tarjetas blancas
+      <div className="min-h-screen bg-[#F2F2F2]">
         <main className="w-full max-w-[430px] md:max-w-none lg:max-w-[1120px] mx-auto px-5 pt-[18px] pb-8 md:px-10 md:pt-8 md:pb-14 lg:px-12 lg:pb-[72px]">
           {/* Cabecera — v45 editorial. En desktop abre con filete navy. */}
           <div className="hidden md:block brot-rule mb-[22px]" />
@@ -414,11 +416,11 @@ function HomeContent({ landingStatus, mpCheckout }: { landingStatus: LandingStat
           </div>
 
           {loadingProducts ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-0 md:gap-[22px] lg:gap-[26px]">
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="animate-pulse">
-                  <div className="aspect-[4/5] md:aspect-[4/3] bg-stone/20" />
-                  <div className="pt-3 space-y-2">
+                <div key={i} className="animate-pulse overflow-hidden rounded-[var(--brot-r-card)] bg-white">
+                  <div className="aspect-[4/3] bg-stone/20" />
+                  <div className="p-4 space-y-2">
                     <div className="h-4 rounded bg-stone/10" />
                     <div className="h-3 rounded bg-stone/10 w-2/3" />
                   </div>
@@ -426,7 +428,7 @@ function HomeContent({ landingStatus, mpCheckout }: { landingStatus: LandingStat
               ))}
             </div>
           ) : (
-            <div className="brot-menu grid grid-cols-1 md:grid-cols-3 gap-0 md:gap-9">
+            <div className="brot-menu grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-5 items-stretch">
               {products.map((product) => (
                 <ProductCard
                   key={product.id}

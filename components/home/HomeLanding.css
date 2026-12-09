@@ -182,3 +182,9 @@ html:has(.brot-landing)::-webkit-scrollbar{display:none}
 /* /grupo · link a "WhatsApp" dentro del paso 1 de "Cómo pedir" */
 .brot-landing .step p a{color:var(--navy);border-bottom:1px solid currentColor;padding-bottom:1px}
 .brot-landing .step p a:hover{color:var(--amber)}
+
+/* v72 · bordes redondeados: fotos de las secciones y tarjeta crema del hero. La foto del
+   hero va a sangre (todo el ancho), así que queda recta. */
+.brot-landing .media{border-radius:14px}
+.brot-landing .hero .media{border-radius:0}
+.brot-landing .hero-card{border-radius:14px}
