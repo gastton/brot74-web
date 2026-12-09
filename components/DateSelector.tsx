@@ -92,7 +92,7 @@ export default function DateSelector({ slots, onChange, mpCheckout }: DateSelect
           <article key={slot.id ?? `slot-${i}`} className="brot-card-article">
             {/* ── Foto a sangre SIN velo + pieza blanca con la fecha ── */}
             <div className="brot-card-media relative h-[300px] -mx-6 min-[900px]:mx-0">
-              <div className="absolute inset-0 overflow-hidden">
+              <div className="absolute inset-0 overflow-hidden min-[900px]:rounded-[var(--brot-r-card)]">
                 <Image
                   src={slot.imageUrl || FALLBACK_IMAGE}
                   alt="Pan artesanal"
@@ -113,6 +113,7 @@ export default function DateSelector({ slots, onChange, mpCheckout }: DateSelect
                   bottom: "-28px",
                   minWidth: "150px",
                   background: "#F4EEE2",
+                  borderRadius: "var(--brot-r-sm)",
                   padding: "14px 16px 12px",
                   fontFamily: "var(--font-jost), system-ui, sans-serif",
                   color: "#0E233C",

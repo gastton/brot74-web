@@ -31,7 +31,12 @@
   --foreground: #0E233C;
 
   /* v37 · tokens del lenguaje de la landing */
-  --brot-radius: 4px;
+  --brot-radius: 10px;
+  /* v72 · bordes redondeados: tarjetas y fotos 14, modales y avisos 22, piezas chicas 10.
+     Lo que ocupa todo el ancho en mobile (fotos a sangre, modales a pantalla completa) sigue recto. */
+  --brot-r-card: 14px;
+  --brot-r-modal: 22px;
+  --brot-r-sm: 10px;
   --brot-hair: 1px solid rgba(14,35,60,.16);
   --brot-hair-soft: 1px solid rgba(14,35,60,.10);
 }
@@ -469,7 +474,7 @@ textarea.brot-input {
     max-width: 760px !important;
     height: auto !important;
     max-height: 88vh !important;
-    border-radius: 0 !important;
+    border-radius: var(--brot-r-modal) !important;
     overflow: hidden !important;
   }
   .brot-modal-photo {
@@ -569,7 +574,7 @@ textarea.brot-input {
     max-width: 760px !important;
     height: auto !important;
     max-height: 90vh !important;
-    border-radius: 0 !important;
+    border-radius: var(--brot-r-modal) !important;
     padding-bottom: 0;
   }
   .brot-co-body {

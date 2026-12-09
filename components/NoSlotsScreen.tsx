@@ -77,6 +77,7 @@ export default function NoSlotsScreen() {
         <div className="mt-[22px] grid grid-cols-1 min-[900px]:mt-10 min-[900px]:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] min-[900px]:items-start min-[900px]:gap-[clamp(40px,6vw,96px)]">
           {/* Foto + hoja crema */}
           <div className="relative -mx-5 h-[300px] min-[900px]:mx-0 min-[900px]:h-auto min-[900px]:aspect-square">
+            <div className="absolute inset-0 overflow-hidden min-[900px]:rounded-[var(--brot-r-card)]">
             {/* v59: foto de masa (antes el hero), encuadrada para que se vean las manos:
                mobile 45% 50%, desktop (cuadrada) 36% 50%. */}
             <Image
@@ -87,9 +88,10 @@ export default function NoSlotsScreen() {
               sizes="(min-width: 900px) 600px, 100vw"
               className="object-cover object-[45%_50%] min-[900px]:object-[36%_50%]"
             />
+            </div>
             <div
               className="absolute left-5 -bottom-7 min-[900px]:left-6 min-[900px]:bottom-6 select-none"
-              style={{ minWidth: "150px", background: "#F4EEE2", padding: "14px 16px 12px" }}
+              style={{ minWidth: "150px", background: "#F4EEE2", padding: "14px 16px 12px", borderRadius: "var(--brot-r-sm)" }}
             >
               <div className="brot-rule" />
               <div style={{ marginTop: "12px", fontSize: "14px", fontWeight: 500, lineHeight: 1.55, letterSpacing: "1.76px", textTransform: "uppercase", whiteSpace: "nowrap" }}>

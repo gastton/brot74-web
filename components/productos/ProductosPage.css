@@ -80,3 +80,7 @@
 .brot-productos .ingredientes{margin-top:20px}
 }
 @media (max-width:420px){.brot-productos .nav .btn{padding:0 18px;letter-spacing:.08em}}
+
+/* v72 · bordes redondeados: tarjeta 14, foto adentro 10 */
+.brot-productos .tarjeta{border-radius:14px}
+.brot-productos .foto{border-radius:10px}

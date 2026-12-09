@@ -107,6 +107,7 @@ export default function SheetShell({
       }
     : {
         maxWidth: "440px",
+        borderRadius: "var(--brot-r-modal)",
         padding: "36px 36px 28px",
         opacity: shown || reduced ? 1 : 0,
         transition: reduced ? "none" : `opacity ${ms}ms ${ease}`,

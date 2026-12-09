@@ -66,7 +66,7 @@ export default function ProductCard({
     >
       {/* Foto — la atenuación de "agotado" queda solo en la foto */}
       <div
-        className="relative overflow-hidden aspect-[4/5] md:aspect-[4/3]"
+        className="relative overflow-hidden aspect-[4/5] md:aspect-[4/3] rounded-[var(--brot-r-sm)] md:rounded-[var(--brot-r-card)]"
         style={{ background: "#ddd6c8" }}
       >
         {imageUrl ? (
