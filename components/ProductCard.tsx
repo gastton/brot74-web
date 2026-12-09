@@ -92,7 +92,17 @@ export default function ProductCard({
         <FlourScale value={flourType} />
 
         <div className="mt-3 text-[20px] font-medium leading-[1.2]" style={{ letterSpacing: "-.01em", color: textColor }}>
-          {name}
+          {/* El nombre es el control accesible por teclado para abrir la ficha (sin "Ver más"
+             desde v73). El click sube al div de la tarjeta, que abre la ficha. */}
+          {isDisabled ? name : (
+            <button
+              type="button"
+              aria-label={`Ver detalle de ${name}`}
+              className="text-left font-[inherit] rounded-[4px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            >
+              {name}
+            </button>
+          )}
           {weight && <span className="ml-2 text-[14px] font-normal text-stone" style={{ letterSpacing: 0 }}>{weight}</span>}
         </div>
 
