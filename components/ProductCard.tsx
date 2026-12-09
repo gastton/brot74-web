@@ -2,6 +2,7 @@
 
 import PriceTag from "./PriceTag";
 import QtyCapsule from "./QtyCapsule";
+import FlourScale from "./FlourScale";
 import { MAX_PER_PRODUCT } from "@/lib/cartItems";
 
 interface ProductCardProps {
@@ -16,6 +17,7 @@ interface ProductCardProps {
   focalX: number;
   focalY: number;
   imageScale: number;
+  flourType?: string;
   stock: number | null;
   hasStock: boolean;
   quantity: number;
@@ -30,10 +32,12 @@ export default function ProductCard({
   description,
   price,
   discountPrice,
+  weight,
   imageUrl,
   focalX,
   focalY,
   imageScale,
+  flourType = "",
   stock,
   hasStock,
   quantity,
@@ -55,20 +59,18 @@ export default function ProductCard({
   const textColor = outOfStock ? "#4A5463" : "#0E233C";
   const priceColor = outOfStock ? "#4A5463" : "#8A5A0E";
 
-  // v45 · editorial: sin tarjeta ni radio. Mobile: foto 4:5 a la izquierda e
-  // info a la derecha, separadas por filetes. Desktop: foto 4:3 arriba con
-  // filete navy debajo y nombre + precio en una fila.
+  // v73 · tarjeta (diseño "A · fiel a la referencia"): blanca, redondeada, sobre el fondo
+  // gris de la pantalla. Foto 4:3 arriba; escala de harina, nombre + peso y descripción
+  // (2 líneas); al pie, precio y "Agregar" o la cápsula − N +. Toda la tarjeta abre la
+  // ficha; las acciones de cantidad frenan el click.
   return (
     <div
       onClick={() => { if (!isDisabled) onClick(); }}
-      className="brot-card grid grid-cols-[104px_minmax(0,1fr)] gap-4 py-[14px] border-t border-[rgba(14,35,60,.16)] md:block md:py-0 md:border-t-0"
+      className="brot-card flex h-full flex-col overflow-hidden rounded-[var(--brot-r-card)] bg-white"
       style={{ cursor: isDisabled ? "default" : "pointer" }}
     >
       {/* Foto — la atenuación de "agotado" queda solo en la foto */}
-      <div
-        className="relative overflow-hidden aspect-[4/5] md:aspect-[4/3] rounded-[var(--brot-r-sm)] md:rounded-[var(--brot-r-card)]"
-        style={{ background: "#ddd6c8" }}
-      >
+      <div className="relative aspect-[4/3] overflow-hidden" style={{ background: "#ddd6c8" }}>
         {imageUrl ? (
           <div
             className="absolute inset-0 bg-cover"
@@ -86,86 +88,63 @@ export default function ProductCard({
         )}
       </div>
 
-      {/* Texto */}
-      <div className="min-w-0 md:border-t md:border-navy md:mt-[14px] md:pt-3">
-        <div className="md:flex md:items-baseline md:justify-between md:gap-3">
-          <div className="text-[20px] font-medium leading-[1.15]" style={{ letterSpacing: "-.01em", color: textColor }}>
-            {name}
-          </div>
-          {/* Wrapper con hidden/md:block: PriceTag ya fija su propio display (inline-flex),
-             y "hidden md:inline-flex" directo sobre él quedaba pisado por ese inline-flex. */}
-          <div className="hidden md:block flex-none">
-            <PriceTag price={price} discountPrice={discountPrice} size={18} oldSize={15} color={priceColor} />
-          </div>
+      <div className="flex min-w-0 flex-1 flex-col px-4 pt-4 pb-[18px]">
+        <FlourScale value={flourType} />
+
+        <div className="mt-3 text-[20px] font-medium leading-[1.2]" style={{ letterSpacing: "-.01em", color: textColor }}>
+          {name}
+          {weight && <span className="ml-2 text-[14px] font-normal text-stone" style={{ letterSpacing: 0 }}>{weight}</span>}
         </div>
 
-        {/* Precio (mobile) — v52: sin gramaje en la card */}
-        <div className="flex flex-wrap items-baseline gap-x-[10px] md:hidden">
-          <PriceTag price={price} discountPrice={discountPrice} size={17} oldSize={14} color={priceColor} />
-        </div>
-
-        {/* Descripción — solo mobile, recortada a 3 líneas (BRT-92) */}
         {description && (
-          <div className="md:hidden">
-            <p
-              className="text-[15px] text-stone mt-1 leading-[1.4]"
-              style={{
-                display: "-webkit-box",
-                WebkitLineClamp: 3,
-                WebkitBoxOrient: "vertical" as const,
-                overflow: "hidden",
-              }}
-            >
-              {description}
-            </p>
-          </div>
+          <p
+            className="mt-[6px] text-[15px] leading-[1.45] text-stone"
+            style={{ display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" as const, overflow: "hidden" }}
+          >
+            {description}
+          </p>
         )}
 
-        {outOfStock && (
-          <div className="brot-kick mt-3">Sin stock esta fecha</div>
-        )}
+        {/* Pie: precio y acción. mt-auto lo pega abajo para que las tarjetas de una fila alineen. */}
+        <div className="mt-auto flex min-h-[56px] items-center justify-between gap-3 pt-4">
+          <PriceTag price={price} discountPrice={discountPrice} size={18} oldSize={14} color={priceColor} stacked={discountPrice != null} />
 
-        {/* v54: con 0 unidades, "Agregar +" (suma 1 sin abrir el modal); con >= 1,
-           la cápsula − N + (la misma del modal y de Tu pedido). Con 1 el − es un
-           tacho que saca el pan y vuelve a "Agregar". El wrapper frena el click para
-           que la acción de cantidad no abra el modal (toda la card es tocable). */}
-        {!isDisabled && (
-          <div className="flex items-center gap-[14px] mt-[10px]">
-          {quantity > 0 ? (
-            <div className="inline-block" onClick={(e) => e.stopPropagation()}>
-              <QtyCapsule
-                value={quantity}
-                onMinus={onQuickRemove}
-                onPlus={onQuickAdd}
-                minusIsTrash={quantity <= 1}
-                minusLabel={`Quitar uno de ${name}`}
-                plusLabel={`Sumar uno de ${name}`}
-                plusDisabled={limitReached}
-              />
-            </div>
-          ) : (
-            <button
-              type="button"
-              aria-label={`Agregar ${name}`}
-              aria-disabled={limitReached}
-              disabled={limitReached}
-              onClick={(e) => { e.stopPropagation(); if (!limitReached) onQuickAdd(); }}
-              className="brot-ghost brot-ghost--sm"
-            >
-              <span className="md:hidden">Agregar</span>
-              <span className="hidden md:inline">Sumar</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-                <path d="M5 12h14M12 5v14"/>
-              </svg>
-            </button>
+          {outOfStock && <span className="brot-kick">Sin stock esta fecha</span>}
+
+          {/* Con 0 unidades, "Agregar +" (suma 1 sin abrir la ficha); con >= 1, la cápsula
+             − N + (la misma de la ficha y de Tu pedido). Con 1 el − es un tacho. */}
+          {!isDisabled && (
+            quantity > 0 ? (
+              <div className="inline-block flex-none" onClick={(e) => e.stopPropagation()}>
+                <QtyCapsule
+                  value={quantity}
+                  onMinus={onQuickRemove}
+                  onPlus={onQuickAdd}
+                  minusIsTrash={quantity <= 1}
+                  minusLabel={`Quitar uno de ${name}`}
+                  plusLabel={`Sumar uno de ${name}`}
+                  plusDisabled={limitReached}
+                />
+              </div>
+            ) : (
+              <button
+                type="button"
+                aria-label={`Agregar ${name}`}
+                aria-disabled={limitReached}
+                disabled={limitReached}
+                onClick={(e) => { e.stopPropagation(); if (!limitReached) onQuickAdd(); }}
+                className="brot-ghost brot-ghost--sm flex-none"
+              >
+                Agregar
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5v14"/>
+                </svg>
+              </button>
+            )
           )}
-          <button type="button" className="brot-vml md:hidden" onClick={(e) => { e.stopPropagation(); onClick(); }}>
-            Ver más
-          </button>
-          </div>
-        )}
+        </div>
         {!isDisabled && maxReached && !stockReached && (
-          <div className="text-[13px] text-stone mt-1">Máximo {MAX_PER_PRODUCT} por pan</div>
+          <div className="mt-1 text-[13px] text-stone">Máximo {MAX_PER_PRODUCT} por pan</div>
         )}
       </div>
     </div>

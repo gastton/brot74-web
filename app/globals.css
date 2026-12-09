@@ -189,8 +189,7 @@ body {
 .brot-more:hover { text-decoration-color: #0E233C; }
 
 /* primer ítem de la lista de panes (mobile): filete navy en vez del hairline */
-.brot-menu > .brot-card:first-child { border-top-color: #0E233C; }
-@media (min-width: 768px) { .brot-menu > .brot-card:first-child { border-top-color: transparent; } }
+/* v73: las tarjetas del menú ya no usan filetes (antes: primer filete navy en mobile) */
 .brot-kick {
   font-size: 12px;
   letter-spacing: .14em;
