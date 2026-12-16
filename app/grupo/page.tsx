@@ -33,6 +33,7 @@ export const metadata: Metadata = {
 const HOW_IT_WORKS = [
   "Cada semana aviso en el grupo qué panes salen en la tanda.",
   "Pedís por privado, hasta la fecha límite de cada tanda.",
+  "Pagás por transferencia. Cuando se acredita, te aviso que tu pedido está reservado.",
   "Retirás tu pan o te lo llevo.",
 ];
 

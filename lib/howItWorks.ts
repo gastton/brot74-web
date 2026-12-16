@@ -47,6 +47,7 @@ export function howItWorksSteps(mpCheckout: boolean, { whatsappGroup = false } =
 // v75: con "Pedidos online" apagado (lib/featureFlags.ts → onlineOrders) la
 // landing cuenta el pedido por el grupo de WhatsApp de cada zona. El paso 1
 // depende de si ya hay link al grupo de Zona sur (WHATSAPP_GROUP_INVITE_URL_SUR).
+// El pedido queda reservado recién con el pago acreditado (paso 3).
 // El panel del flujo de pedidos (HowItWorksSheet) sigue con howItWorksSteps.
 const GROUP_LINK = { text: "grupo de WhatsApp", href: "/grupo" };
 
@@ -66,6 +67,11 @@ export function groupHowItWorksSteps(surGroup: boolean): HowItWorksStep[] {
           link: GROUP_LINK,
         },
     { n: "2", t: "Pedí por privado", d: "Nos escribís por privado hasta la fecha límite de cada tanda." },
-    RETIRO,
+    {
+      n: "3",
+      t: "Pagá por transferencia",
+      d: "Te pasamos el alias por privado. Cuando el pago se acredita, te avisamos por WhatsApp que tu BROT está reservado.",
+    },
+    { ...RETIRO, n: "4" },
   ];
 }
