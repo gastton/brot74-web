@@ -14,23 +14,25 @@ test("la home carga y muestra el hero de la landing", async ({ page }) => {
   await expect(page.locator(".hero-card .eyebrow")).toHaveText("Micropanadería de masa madre");
 });
 
-// BRT-136: el CTA "Elegí tu BROT" tiene que usar el mismo router del sitio
-// (buildFlowUrl de BRT-95) — no un link hardcodeado. v50: hay uno en el menú,
-// uno en el hero y uno en la barra mobile; se prueba el del hero.
-test("el CTA 'Elegí tu BROT' navega al flujo de selección de fecha", async ({ page }) => {
+// v75: con "Pedidos online" apagado (default, sin fila en la base) el CTA de la
+// landing es "Pedí tu BROT" y lleva a /grupo, donde se elige la zona. Hay uno en
+// el menú, uno en el hero y uno en la barra mobile; se prueba el del hero. El
+// flujo de fechas sigue andando por URL (lo usa checkout-mp.spec.ts).
+test("el CTA 'Pedí tu BROT' del hero lleva a /grupo", async ({ page }) => {
   await page.goto("/");
 
-  // v59/v60: el texto depende del estado de pedidos ("Elegí tu BROT" con fecha abierta,
-  // "Tu próximo BROT" sin ella); el flujo al que lleva es el mismo.
-  await page.locator(".hero-card").getByRole("button", { name: /Elegí tu BROT|Tu próximo BROT/ }).click();
-  await expect(page).toHaveURL(/[?&]step=slots/);
+  const cta = page.locator(".hero-card").getByRole("link", { name: "Pedí tu BROT" });
+  await expect(cta).toHaveAttribute("href", "/grupo");
+  await cta.click();
+  await expect(page).toHaveURL(/\/grupo$/);
 });
 
-// v59/v60: la pill del hero dice si hay fecha abierta, y el pie es crema con el Instagram.
-test("la landing muestra el estado de pedidos en la pill del hero", async ({ page }) => {
+test("con pedidos online apagado, la landing no muestra el estado de pedidos ni 'Elegí tu BROT'", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.locator(".hero-card .btn.st")).toContainText(/Elegí tu BROT|Tu próximo BROT/);
+  await expect(page.locator(".brot-landing")).not.toHaveClass(/cerrado/);
+  await expect(page.getByText(/Elegí tu BROT|Tu próximo BROT/)).toHaveCount(0);
+  await expect(page.locator("#pedir")).toContainText("Pedí por privado");
 });
 
 test("el pie de la landing muestra dónde y el Instagram", async ({ page }) => {

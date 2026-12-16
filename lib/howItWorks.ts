@@ -22,6 +22,12 @@ const PAY_MP: HowItWorksStep = {
   d: "Con dinero en tu cuenta de Mercado Pago el pedido se confirma al instante. Si preferís, transferís al alias y lo confirmamos nosotros.",
 };
 
+const RETIRO: HowItWorksStep = {
+  n: "3",
+  t: "Retiralo o recibilo",
+  d: "Según la fecha, pasás a buscarlo o te lo llevamos, en la franja horaria indicada. Horneamos por tandas, no hay local abierto.",
+};
+
 // La landing también ofrece el grupo de WhatsApp (/grupo) como canal de pedidos;
 // el panel de la pantalla de fechas no, porque ahí ya se está pidiendo online.
 const CHOOSE_WEB = "Elegís la fecha y armás tu pedido online, según lo que haya disponible para esa tanda.";
@@ -34,6 +40,32 @@ export function howItWorksSteps(mpCheckout: boolean, { whatsappGroup = false } =
       ? { n: "1", t: "Elegí tu BROT", d: CHOOSE_WEB_OR_GROUP, link: { text: "WhatsApp", href: "/grupo" } }
       : { n: "1", t: "Elegí tu BROT", d: CHOOSE_WEB },
     mpCheckout ? PAY_MP : PAY_ALIAS,
-    { n: "3", t: "Retiralo o recibilo", d: "Según la fecha, pasás a buscarlo o te lo llevamos, en la franja horaria indicada. Horneamos por tandas, no hay local abierto." },
+    RETIRO,
+  ];
+}
+
+// v75: con "Pedidos online" apagado (lib/featureFlags.ts → onlineOrders) la
+// landing cuenta el pedido por el grupo de WhatsApp de cada zona. El paso 1
+// depende de si ya hay link al grupo de Zona sur (WHATSAPP_GROUP_INVITE_URL_SUR).
+// El panel del flujo de pedidos (HowItWorksSheet) sigue con howItWorksSteps.
+const GROUP_LINK = { text: "grupo de WhatsApp", href: "/grupo" };
+
+export function groupHowItWorksSteps(surGroup: boolean): HowItWorksStep[] {
+  return [
+    surGroup
+      ? {
+          n: "1",
+          t: "Sumate al grupo de tu zona",
+          d: "Hay un grupo de WhatsApp por zona: Norte y Sur. Ahí avisamos cada tanda.",
+          link: GROUP_LINK,
+        }
+      : {
+          n: "1",
+          t: "Sumate al grupo",
+          d: "Avisamos cada tanda en el grupo de WhatsApp de Zona norte. Muy pronto, Zona sur.",
+          link: GROUP_LINK,
+        },
+    { n: "2", t: "Pedí por privado", d: "Nos escribís por privado hasta la fecha límite de cada tanda." },
+    RETIRO,
   ];
 }

@@ -4,12 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import "./HomeLanding.css";
-import { howItWorksSteps, type HowItWorksStep } from "@/lib/howItWorks";
+import { track } from "@vercel/analytics";
+import { groupHowItWorksSteps, howItWorksSteps, type HowItWorksStep } from "@/lib/howItWorks";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 // v59: estado de pedidos, calculado en el servidor (app/page.tsx) con la misma
 // fuente que el flujo de pedidos. open = hay una fecha para pedir.
-export type LandingStatus = { open: boolean };
+// v75: onlineOrders = toggle "Pedidos online" del admin (apagado: el CTA lleva a
+// /grupo); surGroup = ya hay link al grupo de Zona sur (cambia el paso 1).
+export type LandingStatus = { open: boolean; onlineOrders: boolean; surGroup: boolean };
 
 interface HomeLandingProps {
   onReservar: () => void;
@@ -38,6 +41,18 @@ function StatusButton({ open, onClick, btnRef }: { open: boolean; onClick: () =>
       <span className="st-dot" aria-hidden="true" />
       {open ? "Elegí tu BROT" : "Tu próximo BROT"}
     </button>
+  );
+}
+
+// v75: con "Pedidos online" apagado el CTA es un link a /grupo (ahí se elige la
+// zona y se entra al grupo de WhatsApp). Sin punto de estado: el estado vive en
+// el grupo. Mismo texto en menú, hero y barra mobile.
+function GroupButton({ iconSize, btnRef }: { iconSize: number; btnRef?: React.Ref<HTMLAnchorElement> }) {
+  return (
+    <Link className="btn wa" href="/grupo" ref={btnRef} onClick={() => track("landing_cta_click")}>
+      <WhatsAppIcon size={iconSize} />
+      Pedí tu BROT
+    </Link>
   );
 }
 
@@ -84,7 +99,10 @@ function Media({ src, alt, sizes, priority }: MediaProps) {
 export default function HomeLanding({ onReservar, status, mpCheckout }: HomeLandingProps) {
   const barRef = useRef<HTMLElement>(null);
   const mbarRef = useRef<HTMLDivElement>(null);
+  // Botón del hero: <button> con pedidos online, <a> a /grupo sin ellos (v75).
   const heroBtnRef = useRef<HTMLButtonElement>(null);
+  const heroLinkRef = useRef<HTMLAnchorElement>(null);
+  const online = status.onlineOrders;
 
   // Menú fijo: transparente sobre el hero → .solid al scrollear (>40px) → .off
   // al bajar pasados 480px (reaparece al subir). Barra mobile (.mbar): aparece
@@ -94,7 +112,7 @@ export default function HomeLanding({ onReservar, status, mpCheckout }: HomeLand
   useEffect(() => {
     const bar = barRef.current;
     const mbar = mbarRef.current;
-    const heroBtn = heroBtnRef.current;
+    const heroBtn = heroBtnRef.current ?? heroLinkRef.current;
     if (!bar) return;
 
     let last = window.scrollY;
@@ -117,7 +135,7 @@ export default function HomeLanding({ onReservar, status, mpCheckout }: HomeLand
   }, []);
 
   return (
-    <div className={`brot-landing${status.open ? "" : " cerrado"}`}>
+    <div className={`brot-landing${online && !status.open ? " cerrado" : ""}`}>
       {/* Menú fijo */}
       <header className="bar" ref={barRef}>
         <div className="wrap">
@@ -131,7 +149,7 @@ export default function HomeLanding({ onReservar, status, mpCheckout }: HomeLand
             <a className="ig hide-m" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <InstagramIcon strokeWidth={1.6} />
             </a>
-            <StatusButton open={status.open} onClick={onReservar} />
+            {online ? <StatusButton open={status.open} onClick={onReservar} /> : <GroupButton iconSize={17} />}
           </nav>
         </div>
       </header>
@@ -153,7 +171,11 @@ export default function HomeLanding({ onReservar, status, mpCheckout }: HomeLand
           <div className="eyebrow">Micropanadería de masa madre</div>
           <h1>Panes de fermentación natural, <i>como debe ser.</i></h1>
           <div className="hero-actions">
-            <StatusButton open={status.open} onClick={onReservar} btnRef={heroBtnRef} />
+            {online ? (
+              <StatusButton open={status.open} onClick={onReservar} btnRef={heroBtnRef} />
+            ) : (
+              <GroupButton iconSize={17} btnRef={heroLinkRef} />
+            )}
             {/* v70 · acceso al catálogo fijo (/productos): link secundario, el botón sigue siendo el CTA */}
             <Link className="link" href="/productos">Ver productos</Link>
           </div>
@@ -253,7 +275,7 @@ export default function HomeLanding({ onReservar, status, mpCheckout }: HomeLand
                 con pedidos anticipados. Así tu BROT lo retirás recién hecho.
               </p>
               <ol className="steps">
-                {howItWorksSteps(mpCheckout, { whatsappGroup: true }).map((s) => (
+                {(online ? howItWorksSteps(mpCheckout, { whatsappGroup: true }) : groupHowItWorksSteps(status.surGroup)).map((s) => (
                   <li key={s.n} className="step">
                     <span className="step-n">0{s.n}</span>
                     <div>
@@ -341,7 +363,7 @@ export default function HomeLanding({ onReservar, status, mpCheckout }: HomeLand
         <a className="ig" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
           <InstagramIcon strokeWidth={1.8} />
         </a>
-        <StatusButton open={status.open} onClick={onReservar} />
+        {online ? <StatusButton open={status.open} onClick={onReservar} /> : <GroupButton iconSize={20} />}
       </div>
     </div>
   );

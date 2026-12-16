@@ -8,6 +8,12 @@ import type { FeatureFlagKey } from "@/lib/featureFlags";
 // que devolvió el endpoint, no lo que se intentó.
 const FLAGS: { key: FeatureFlagKey; label: string; on: string; off: string }[] = [
   {
+    key: "onlineOrders",
+    label: "Pedidos online",
+    on: "Prendido: la landing lleva a \"Elegí tu BROT\" para pedir online por fecha.",
+    off: "Apagado: la landing lleva al grupo de WhatsApp de cada zona.",
+  },
+  {
     key: "mpCheckout",
     label: "Pago con Mercado Pago",
     on: "Prendido: los clientes pueden pagar con Mercado Pago y el pago se confirma solo.",

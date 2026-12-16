@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import JoinGroupLink from "@/components/JoinGroupLink";
-import { getGroupInviteUrl } from "@/lib/whatsappGroup";
+import { getGroupInviteUrls, type GroupZone } from "@/lib/whatsappGroup";
 
 // Link único para compartir el grupo de WhatsApp con vista previa propia.
 // No agregar un redirect del servidor a chat.whatsapp.com: el bot de WhatsApp
@@ -36,8 +36,15 @@ const HOW_IT_WORKS = [
   "Retirás tu pan o te lo llevo.",
 ];
 
+// v75: un grupo por zona. Sin link de una zona, su fila queda en gris con
+// "Muy pronto"; sin ningún link, el texto de Instagram.
 export default function GrupoPage() {
-  const inviteUrl = getGroupInviteUrl();
+  const inviteUrls = getGroupInviteUrls();
+  const zones: { zone: GroupZone; name: string; localities: string; href: string | null }[] = [
+    { zone: "norte", name: "Zona norte", localities: "Mendiolaza / Villa Allende", href: inviteUrls.norte },
+    { zone: "sur", name: "Zona sur", localities: "C-45 / Alta Gracia", href: inviteUrls.sur },
+  ];
+  const anyInvite = zones.some(({ href }) => href);
 
   return (
     <main className="min-h-screen bg-white flex justify-center">
@@ -76,10 +83,23 @@ export default function GrupoPage() {
           </ol>
         </div>
 
-        {inviteUrl ? (
+        {anyInvite ? (
           <>
-            <JoinGroupLink href={inviteUrl} />
-            <p className="text-center text-[14px] leading-[1.4] text-stone mt-[12px] mb-0">
+            <h2 className="brot-mlabel brot-mlabel-amber mt-0 mb-0">Elegí tu zona</h2>
+            <ul className="gzl">
+              {zones.map(({ zone, name, localities, href }) => {
+                return (
+                  <li key={zone} className={href ? "gz" : "gz off"}>
+                    <div>
+                      <span className="zb">{name}</span>
+                      <div className="zl">{localities}</div>
+                    </div>
+                    {href ? <JoinGroupLink href={href} zone={zone} zoneName={name} /> : <span className="gsoon2">Muy pronto</span>}
+                  </li>
+                );
+              })}
+            </ul>
+            <p className="text-center text-[14px] leading-[1.4] text-stone mt-[16px] mb-0">
               Solo escribo yo. Podés salir cuando quieras.
             </p>
           </>

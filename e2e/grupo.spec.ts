@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 // /grupo: vista previa propia en WhatsApp y botón al link de invitación
-// (WHATSAPP_GROUP_INVITE_URL se define en playwright.config.ts).
+// (WHATSAPP_GROUP_INVITE_URL se define en playwright.config.ts; WHATSAPP_GROUP_INVITE_URL_SUR no).
 test("/grupo responde 200 sin redirect y con su propia vista previa", async ({ page, request }) => {
   const res = await request.get("/grupo", { maxRedirects: 0 });
   expect(res.status()).toBe(200);
@@ -17,9 +17,17 @@ test("/grupo responde 200 sin redirect y con su propia vista previa", async ({ p
   await expect(og("image:height")).toHaveAttribute("content", "630");
 });
 
-test("/grupo tiene el botón al grupo y ningún otro link a pedidos", async ({ page }) => {
+// v75: un grupo por zona. En el e2e solo está el link de Zona norte (como hoy en
+// prod), así que Zona sur aparece en gris con "Muy pronto" y sin botón.
+test("/grupo tiene el botón al grupo de Zona norte y Zona sur 'Muy pronto'", async ({ page }) => {
   await page.goto("/grupo");
 
-  await expect(page.getByRole("link", { name: "Unirme al grupo" })).toHaveAttribute("href", /^https:\/\/chat\.whatsapp\.com\//);
+  await expect(page.getByRole("heading", { name: "Elegí tu zona" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Unirme al grupo de Zona norte" })).toHaveAttribute(
+    "href",
+    "https://chat.whatsapp.com/E2E"
+  );
+  await expect(page.getByRole("link", { name: "Unirme al grupo de Zona sur" })).toHaveCount(0);
+  await expect(page.locator(".gz.off")).toContainText("Muy pronto");
   await expect(page.getByRole("link", { name: "Ver panes y hacer un pedido" })).toHaveCount(0);
 });
