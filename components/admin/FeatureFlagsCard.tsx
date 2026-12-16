@@ -61,7 +61,7 @@ export default function FeatureFlagsCard({ initial }: { initial: Record<FeatureF
                 role="switch"
                 aria-checked={enabled}
                 aria-label={label}
-                disabled={saving === key}
+                disabled={saving !== null}
                 onClick={() => toggle(key)}
                 className={`relative w-11 h-[26px] shrink-0 rounded-full transition-colors disabled:opacity-50 ${enabled ? "bg-amber" : "bg-border"}`}
               >
