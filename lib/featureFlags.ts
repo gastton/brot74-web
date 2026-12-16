@@ -7,6 +7,11 @@ export const FEATURE_FLAGS = {
   // transferencia al alias, como antes. El webhook de MP NO mira este flag:
   // un pago ya iniciado se confirma aunque se apague a mitad de camino.
   mpCheckout: "mpCheckout",
+  // v75: flujo de pedidos online desde la landing. Apagado (default) = el botón
+  // principal lleva al grupo de WhatsApp de cada zona (/grupo) y "Cómo pedir"
+  // cuenta el pedido por el grupo. Prendido = vuelve "Elegí tu BROT" con el
+  // flujo de fechas y productos. El flujo en sí no se toca: queda en el código.
+  onlineOrders: "onlineOrders",
 } as const;
 
 export type FeatureFlagKey = keyof typeof FEATURE_FLAGS;

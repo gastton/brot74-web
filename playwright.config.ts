@@ -16,7 +16,9 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    env: { WHATSAPP_GROUP_INVITE_URL: "https://chat.whatsapp.com/E2E" },
+    // v75: solo el grupo de Zona norte; el de sur vacío (aunque esté en el entorno local),
+    // así /grupo muestra Zona sur "Muy pronto".
+    env: { WHATSAPP_GROUP_INVITE_URL: "https://chat.whatsapp.com/E2E", WHATSAPP_GROUP_INVITE_URL_SUR: "" },
   },
   use: {
     baseURL: "http://localhost:3000",

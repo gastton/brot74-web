@@ -21,11 +21,11 @@ function patchRequest(body: unknown, headers: Record<string, string> = {}) {
 }
 
 describe("feature flags (BRT-268)", () => {
-  it("arranca con mpCheckout apagado sin ninguna fila en la base", async () => {
+  it("arranca con todos los flags apagados sin ninguna fila en la base", async () => {
     const res = await publicGET();
 
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ mpCheckout: false });
+    expect(await res.json()).toEqual({ mpCheckout: false, onlineOrders: false });
     expect(await prisma.featureFlag.count()).toBe(0);
   });
 
@@ -34,12 +34,29 @@ describe("feature flags (BRT-268)", () => {
 
     const on = await PATCH(patchRequest({ key: "mpCheckout", enabled: true }, headers));
     expect(on.status).toBe(200);
-    expect(await on.json()).toEqual({ mpCheckout: true });
-    expect(await (await publicGET()).json()).toEqual({ mpCheckout: true });
+    expect(await on.json()).toEqual({ mpCheckout: true, onlineOrders: false });
+    expect(await (await publicGET()).json()).toEqual({ mpCheckout: true, onlineOrders: false });
 
     const off = await PATCH(patchRequest({ key: "mpCheckout", enabled: false }, headers));
-    expect(await off.json()).toEqual({ mpCheckout: false });
-    expect(await (await adminGET(adminGetRequest(headers))).json()).toEqual({ mpCheckout: false });
+    expect(await off.json()).toEqual({ mpCheckout: false, onlineOrders: false });
+    expect(await (await adminGET(adminGetRequest(headers))).json()).toEqual({ mpCheckout: false, onlineOrders: false });
+  });
+
+  it("v75: el admin prende onlineOrders sin tocar mpCheckout", async () => {
+    const headers = await adminCookieHeader();
+
+    const on = await PATCH(patchRequest({ key: "onlineOrders", enabled: true }, headers));
+    expect(on.status).toBe(200);
+    expect(await on.json()).toEqual({ mpCheckout: false, onlineOrders: true });
+    expect(await (await publicGET()).json()).toEqual({ mpCheckout: false, onlineOrders: true });
+  });
+
+  it("v75: rechaza onlineOrders sin sesión de admin o con un valor que no es boolean", async () => {
+    const headers = await adminCookieHeader();
+
+    expect((await PATCH(patchRequest({ key: "onlineOrders", enabled: true }))).status).toBe(401);
+    expect((await PATCH(patchRequest({ key: "onlineOrders", enabled: 1 }, headers))).status).toBe(400);
+    expect(await prisma.featureFlag.count()).toBe(0);
   });
 
   it("rechaza leer o cambiar flags sin sesión de admin", async () => {

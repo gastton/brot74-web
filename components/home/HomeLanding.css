@@ -188,3 +188,8 @@ html:has(.brot-landing)::-webkit-scrollbar{display:none}
 .brot-landing .media{border-radius:14px}
 .brot-landing .hero .media{border-radius:0}
 .brot-landing .hero-card{border-radius:14px}
+
+/* v75 · CTA "Pedí tu BROT" → /grupo: ícono de WhatsApp en lugar del punto de estado. */
+.brot-landing .btn.wa{gap:10px}
+.brot-landing .btn.wa svg{width:17px;height:17px;flex:none}
+.brot-landing .mbar .btn.wa svg{width:20px;height:20px}
