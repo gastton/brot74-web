@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Fragment } from "react";
 import JoinGroupLink from "@/components/JoinGroupLink";
 import { getGroupInviteUrls, type GroupZone } from "@/lib/whatsappGroup";
 
@@ -43,7 +44,7 @@ export default function GrupoPage() {
   const inviteUrls = getGroupInviteUrls();
   const zones: { zone: GroupZone; name: string; localities: string; href: string | null }[] = [
     { zone: "norte", name: "Zona norte", localities: "Mendiolaza / Villa Allende", href: inviteUrls.norte },
-    { zone: "sur", name: "Zona sur", localities: "C-45 / Alta Gracia", href: inviteUrls.sur },
+    { zone: "sur", name: "Zona sur", localities: "O'Higgins 5000-6000 / Alta Gracia / RP C45", href: inviteUrls.sur },
   ];
   const anyInvite = zones.some(({ href }) => href);
 
@@ -93,7 +94,14 @@ export default function GrupoPage() {
                   <li key={zone} className={href ? "gz" : "gz off"}>
                     <div>
                       <span className="zb">{name}</span>
-                      <div className="zl">{localities}</div>
+                      <div className="zl">
+                        {localities.split(" / ").map((place, i) => (
+                          <Fragment key={place}>
+                            {i > 0 && " / "}
+                            <span>{place}</span>
+                          </Fragment>
+                        ))}
+                      </div>
                     </div>
                     {href ? <JoinGroupLink href={href} zone={zone} zoneName={name} /> : <span className="gsoon2">Muy pronto</span>}
                   </li>

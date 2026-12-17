@@ -661,9 +661,11 @@ textarea.brot-input {
 /* v75 · /grupo: "Elegí tu zona" como lista (una fila por zona, filete entre filas). */
 .gzl{list-style:none;margin:6px 0 0;padding:0}
 .gz{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(14,35,60,.10)}
+.gz>div{min-width:0}
 .gz:last-child{border-bottom:0}
 .zb{display:inline-flex;align-items:center;justify-content:center;width:116px;flex:none;height:24px;border:1px solid #0E233C;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1;color:#0E233C}
-.zl{margin-top:8px;font-size:15px;color:#4A5463;white-space:nowrap}
+.zl{margin-top:8px;font-size:15px;color:#4A5463}
+.zl span{white-space:nowrap}
 .gbtn{display:inline-flex;align-items:center;gap:8px;flex:none;height:48px;padding:0 20px;border-radius:999px;background:#0E233C;color:#F4EEE2;font-size:16px;font-weight:500;text-decoration:none}
 .gz.off .zb{border-color:#8A857B;color:#6B6559}
 .gz.off .zl{color:#6B6559}
