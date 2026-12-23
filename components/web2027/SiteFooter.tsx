@@ -6,7 +6,7 @@ export default function SiteFooter({ page }: { page: "home" | "productos" }) {
   return (
     <footer className="pie">
       <div className="pie__cols">
-        <p className="titulo">Harinas,<br />agua, sal<br />y tiempo.</p>
+        <p className="titulo titulo--2">Harinas,<br />agua, sal<br />y tiempo.</p>
         <div>
           <b>PEDIR</b>
           <Link href="/grupo">Grupo de WhatsApp</Link>

@@ -2,8 +2,8 @@ import Image from "next/image";
 import PedirLink, { type PedirStatus } from "@/components/web2027/PedirLink";
 import SiteShell from "@/components/web2027/SiteShell";
 
-// v77 · /productos 2027: catálogo fijo con los productos y las fotos del admin.
-// Referencia: _design/design_cambios_v77/pantallas_actualizadas/productos.html.
+// v78 · /productos 2027: catálogo fijo con los productos y las fotos del admin.
+// Referencia: _design/design_cambios_v78/pantallas_actualizadas/productos.html.
 export interface ProductoEditorial {
   id: number;
   name: string;

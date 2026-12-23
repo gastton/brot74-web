@@ -14,14 +14,14 @@ const INSTAGRAM_PHOTOS = [
   { src: `${IMG}/ig-1-hogaza.jpg`, alt: "Hogaza sobre una tabla de madera", width: 700, height: 700 },
   { src: `${IMG}/ig-2-masa-madre.jpg`, alt: "Masa madre estirándose en hilos", width: 768, height: 1095 },
   { src: `${IMG}/ig-3-el-brot.jpg`, alt: "EL BROT cortado en rebanadas", width: 700, height: 700 },
-  { src: `${IMG}/ig-4-focaccia.jpg`, alt: "Focaccia con tomates", width: 700, height: 700 },
-  { src: `${IMG}/ig-5-hornada.jpg`, alt: "Cuatro panes recién salidos del horno", width: 700, height: 700 },
+  { src: `${IMG}/ig-4-rodajas.jpg`, alt: "Panera con panes en rebanadas", width: 700, height: 700 },
+  { src: `${IMG}/ig-5-canasta.jpg`, alt: "Panes enteros en una canasta", width: 700, height: 700 },
 ];
 
-// v77 · Landing 2027. Referencia: _design/design_cambios_v77/pantallas_actualizadas/landing.html.
+// v78 · Landing 2027. Referencia: _design/design_cambios_v78/pantallas_actualizadas/landing.html.
 export default function HomeLanding({ status, mpCheckout }: { status: LandingStatus; mpCheckout: boolean }) {
   // Con "Pedidos online" prendido los pasos son los del flujo de fechas.
-  const steps = status.onlineOrders ? howItWorksSteps(mpCheckout).map((s) => s.t) : GROUP_STEPS;
+  const steps = status.onlineOrders ? howItWorksSteps(mpCheckout).map((s) => ({ lead: s.t, rest: "" })) : GROUP_STEPS;
 
   return (
     <SiteShell page="home" status={status}>
@@ -33,9 +33,9 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
           </div>
           <div className="hero__pie">
             <ul className="principal">
-              <li>Sin conservantes ni aditivos</li>
-              <li>El tiempo como parte de la receta</li>
-              <li>El pan como debe ser</li>
+              <li><b>Sin conservantes</b> ni aditivos</li>
+              <li><b>El tiempo</b> como parte de la receta</li>
+              <li><b>El pan</b> como debe ser</li>
             </ul>
             <div className="hero__acciones">
               <PedirLink status={status} measure />
@@ -46,7 +46,7 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
         <div className="foto">
           <Image
             src={`${IMG}/landing-hero.jpg`}
-            alt="Hogaza de masa madre recién horneada, con corte y harina"
+            alt="Hogaza de masa madre sobre la rejilla, recién horneada"
             fill
             sizes="(min-width: 861px) 59vw, 100vw"
             preload
@@ -58,8 +58,8 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
         <div className="nombre__texto">
           <h2 className="titulo titulo--abre">¿Por qué<br />BROT 74?</h2>
           <div className="principal">
-            <p>Brot es pan en alemán.</p>
-            <p>74, la hidratación de nuestra masa madre.</p>
+            <p><b>Brot</b> es pan en alemán.</p>
+            <p><b>74</b>, la hidratación de nuestra masa madre.</p>
           </div>
         </div>
         <div className="nombre__par">
@@ -90,8 +90,8 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
           </div>
           <div>
             <ol className="pasos">
-              {steps.map((step, i) => (
-                <li key={step} className="principal"><span aria-hidden="true">0{i + 1}</span>{step}</li>
+              {steps.map(({ lead, rest }, i) => (
+                <li key={lead} className="principal"><span aria-hidden="true">0{i + 1}</span><p><b>{lead}</b>{rest}</p></li>
               ))}
             </ol>
             <PedirLink status={status} label="Sumate al grupo" measure />
@@ -101,7 +101,7 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
 
       <section className="ig" aria-labelledby="ig">
         <div className="ig__cab">
-          <h2 className="titulo" id="ig">Seguinos en Instagram</h2>
+          <h2 className="titulo titulo--2" id="ig">Seguinos en Instagram</h2>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@brot.74</a>
         </div>
         <div className="ig__fotos">

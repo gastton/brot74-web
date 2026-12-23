@@ -35,10 +35,11 @@ export function howItWorksSteps(mpCheckout: boolean): HowItWorksStep[] {
 }
 
 // v77: con "Pedidos online" apagado (lib/featureFlags.ts → onlineOrders) la landing
-// cuenta el pedido por el grupo de WhatsApp de cada zona, un renglón por paso. El
+// cuenta el pedido por el grupo de WhatsApp de cada zona, un renglón por paso, con
+// el comienzo (lead) en negrita. El
 // detalle (fecha límite, alias, pago acreditado) está en /grupo.
 export const GROUP_STEPS = [
-  "Sumate al grupo de tu zona",
-  "Pedí por privado y pagá por transferencia",
-  "Retirás o te lo llevamos",
+  { lead: "Sumate al grupo", rest: " de tu zona" },
+  { lead: "Pedí por privado", rest: " y pagá por transferencia" },
+  { lead: "Retirás", rest: " o te lo llevamos" },
 ];

@@ -30,7 +30,7 @@ export default function PedirLink({ status, variant = "boton", label = "Pedí tu
   }
   return (
     <Link className={variant} href="/grupo" onClick={measure ? () => track("landing_cta_click") : undefined}>
-      {variant === "boton" && <WhatsAppIcon size={30} />}
+      {variant === "boton" && <WhatsAppIcon size={20} />}
       {label}
     </Link>
   );
