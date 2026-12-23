@@ -28,7 +28,7 @@ test("/grupo tiene el botón al grupo de Zona norte y Zona sur 'Muy pronto'", as
     "https://chat.whatsapp.com/E2E"
   );
   await expect(page.getByRole("link", { name: "Unirme al grupo de Zona sur" })).toHaveCount(0);
-  await expect(page.locator(".gz.off")).toContainText("Muy pronto");
+  await expect(page.locator(".zona--pronto")).toContainText("Muy pronto");
   await expect(page.getByRole("link", { name: "Ver panes y hacer un pedido" })).toHaveCount(0);
 });
 
@@ -36,5 +36,5 @@ test("/grupo tiene el botón al grupo de Zona norte y Zona sur 'Muy pronto'", as
 test("/grupo muestra 'Elegí tu zona' antes de 'Cómo funciona'", async ({ page }) => {
   await page.goto("/grupo");
 
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Elegí tu zona", "Cómo funciona"]);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["ELEGÍ TU ZONA", "CÓMO FUNCIONA"]);
 });

@@ -1,22 +1,20 @@
 import type { ReactNode } from "react";
-import "./web2027.css";
-import { web2027Fonts } from "./fonts";
 import type { PedirStatus } from "./PedirLink";
 import PedirBar from "./PedirBar";
 import RevealOnScroll from "./RevealOnScroll";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
+import Web2027 from "./Web2027";
 
-// v77 · Marco de la web 2027 (landing y /productos): los estilos y las fuentes
-// cuelgan de .w27, así no alcanzan al flujo de pedidos, /grupo, /admin ni /como-se-hizo.
+// v77 · Marco de la landing y /productos: franja, encabezado, pie y barra de celular.
 export default function SiteShell({ page, status, children }: { page: "home" | "productos"; status: PedirStatus; children: ReactNode }) {
   return (
-    <div className={`w27 ${web2027Fonts}`}>
+    <Web2027>
       <SiteHeader page={page} status={status} />
       <main>{children}</main>
       <SiteFooter page={page} />
       <PedirBar status={status} measure={page === "home"} />
       <RevealOnScroll />
-    </div>
+    </Web2027>
   );
 }

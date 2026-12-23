@@ -18,7 +18,7 @@ const INSTAGRAM_PHOTOS = [
   { src: `${IMG}/ig-5-canasta.jpg`, alt: "Panes enteros en una canasta", width: 700, height: 700 },
 ];
 
-// v79 · Landing 2027. Referencia: _design/design_cambios_v79/pantallas_actualizadas/landing.html.
+// v80 · Landing 2027. Referencia: _design/design_cambios_v80/pantallas_actualizadas/landing.html.
 export default function HomeLanding({ status, mpCheckout }: { status: LandingStatus; mpCheckout: boolean }) {
   // Con "Pedidos online" prendido los pasos son los del flujo de fechas.
   const steps = status.onlineOrders ? howItWorksSteps(mpCheckout) : GROUP_STEPS;

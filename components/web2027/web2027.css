@@ -1,7 +1,7 @@
-/* v79 · Web 2027: landing y /productos (Anton e Inter, crema, navy y bermellón).
-   Conversión de _design/design_cambios_v79/pantallas_actualizadas/styles.css.
-   Todo cuelga de .w27 (components/web2027/SiteShell.tsx) para no pisar el flujo
-   de pedidos, /grupo, /admin ni /como-se-hizo, que siguen con globals.css. */
+/* v80 · Web 2027: landing, /productos y /grupo (Anton e Inter, crema, navy y bermellón).
+   Conversión de _design/design_cambios_v80/pantallas_actualizadas/styles.css.
+   Todo cuelga de .w27 (components/web2027/Web2027.tsx) para no pisar el flujo
+   de pedidos, /admin ni /como-se-hizo, que siguen con globals.css. */
 body:has(.w27){background:#f2ece0}
 .w27{
   --navy:#1f3a5f; --crema:#f2ece0; --blanco:#fff;
@@ -117,7 +117,7 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .w27 .panes__cab{padding:96px var(--borde) 64px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
 .w27 .panes__cab .principal{max-width:22em;text-wrap:balance}
 .w27 .panes{padding:0 var(--borde) 128px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.w27 .pan{display:flex;flex-direction:column;background:var(--blanco);border-radius:14px;overflow:hidden}
+.w27 .pan{display:flex;flex-direction:column;background:var(--blanco);overflow:hidden}
 .w27 .pan__foto{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--blanco)}
 .w27 .pan__vacia{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:400 var(--t-paso)/1 var(--display);background:var(--linea)}
 .w27 .pan__texto{flex:1;display:flex;flex-direction:column;gap:6px;padding:20px 22px 24px}
@@ -125,6 +125,28 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .w27 .pan p{line-height:1.4;color:var(--texto-suave)}
 .w27 .pan .pan__peso{margin-top:auto;padding-top:8px;color:var(--navy)}
 .w27 .cierre{padding:96px var(--borde);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px}
+
+/* grupo: una columna, pensada para el celular (se llega desde un link de WhatsApp) */
+.w27 .grupo{max-width:560px;margin:0 auto;padding:40px 24px 72px}
+.w27 .grupo__logo{display:block;width:fit-content}
+.w27 .grupo__logo img{width:225px;height:auto;margin:-22px}
+.w27 .grupo .titulo{margin-top:36px;font-size:clamp(52px,17vw,88px)}
+.w27 .grupo .principal{margin-top:18px}
+.w27 .grupo .medio{margin-top:36px;font-weight:400}
+.w27 .grupo .medio b{font-weight:600}
+.w27 .zonas,.w27 .funciona{list-style:none;padding:0;margin-top:12px;border-top:1px solid var(--linea)}
+.w27 .zona{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-bottom:1px solid var(--linea)}
+.w27 .zona h3{font-weight:600;font-size:18px;line-height:1.35}
+.w27 .zona p{margin-top:2px;line-height:1.4;color:var(--texto-suave);text-wrap:balance}
+.w27 .zona .boton--zona{flex:none;width:auto;height:48px;padding:0 20px}
+.w27 .zona--pronto h3{color:var(--texto-suave)}
+.w27 .zona__pronto{flex:none;color:var(--texto-suave)}
+.w27 .grupo__nota{margin-top:14px;font-size:var(--t-letra);color:var(--texto-suave)}
+.w27 .funciona li{display:flex;gap:16px;padding:13px 0;border-bottom:1px solid var(--linea)}
+.w27 .funciona li:last-child{border-bottom:0}
+.w27 .funciona span{flex:0 0 26px;font:400 20px/1.2 var(--display)}
+.w27 .funciona p{line-height:1.45;color:var(--texto-suave)}
+.w27 .funciona b{font-weight:600;color:var(--navy)}
 
 /* pie */
 .w27 .pie{border-top:1px solid var(--linea);padding:112px var(--borde) 28px}
@@ -211,6 +233,10 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   .w27 .pasos{margin-bottom:30px;max-width:none}
   .w27 .pasos li{padding:16px 0}
 
+  .w27 .grupo{padding:24px 24px 48px}
+  .w27 .grupo .titulo{margin-top:26px}
+  .w27 .grupo .principal{margin-top:14px}
+  .w27 .grupo .medio{margin-top:28px}
   .w27 .ig{padding:72px 24px}
   .w27 .ig__cab{display:block;margin-bottom:20px}
   .w27 .ig__cab a{display:inline-block;margin-top:6px}

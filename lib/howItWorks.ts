@@ -37,7 +37,7 @@ export function howItWorksSteps(mpCheckout: boolean): HowItWorksStep[] {
 // v79: con "Pedidos online" apagado (lib/featureFlags.ts → onlineOrders) la landing
 // cuenta el pedido por el grupo de WhatsApp de cada zona.
 export const GROUP_STEPS: HowItWorksStep[] = [
-  { n: "1", t: "Sumate al grupo de tu zona", d: "Hay un grupo de WhatsApp por zona. Ahí avisamos cada tanda." },
+  { n: "1", t: "Sumate al grupo de tu zona", d: "Hay un grupo de WhatsApp por zona: Norte y Sur. Ahí avisamos cada tanda." },
   { n: "2", t: "Pedí por privado", d: "Nos escribís hasta la fecha límite de cada tanda." },
   { n: "3", t: "Pagá por transferencia", d: "Te pasamos el alias. Cuando se acredita, te confirmamos que tu BROT está reservado." },
   { n: "4", t: "Retiralo o recibilo", d: "Según la fecha, pasás a buscarlo o te lo llevamos, en la franja horaria indicada." },
