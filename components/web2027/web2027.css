@@ -1,0 +1,192 @@
+/* v77 · Web 2027: landing y /productos (Special Gothic, crema, navy y bermellón).
+   Conversión de _design/design_cambios_v77/pantallas_actualizadas/styles.css.
+   Todo cuelga de .w27 (components/web2027/SiteShell.tsx) para no pisar el flujo
+   de pedidos, /grupo, /admin ni /como-se-hizo, que siguen con globals.css. */
+body:has(.w27){background:#f2ece0}
+.w27{
+  --navy:#1f3a5f; --crema:#f2ece0; --blanco:#fff;
+  --boton:#c13a22;            /* bermellón para botones con texto */
+  --navy-medio:#4a5b74;       /* texto secundario */
+  --linea:#c9c8c4; --linea-fuerte:#a9b1bb;
+  --display:var(--font-gothic-cond),Oswald,sans-serif;
+  --texto:var(--font-gothic),Archivo,system-ui,sans-serif;
+  /* escala: 5 niveles + número de paso */
+  --t-titulo:clamp(52px,min(7.4vw,8.3vw - 13px),120px);
+  --t-principal:clamp(22px,1.9vw,28px);
+  --t-medio:22px; --t-chico:18px; --t-letra:14px; --t-paso:40px;
+  --borde:40px;               /* margen lateral */
+  --col-a:41.667fr; --col-b:58.333fr;  /* corte vertical único de la landing */
+}
+.w27 *,.w27 *::before,.w27 *::after{box-sizing:border-box}
+html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+.w27{min-height:100vh;margin:0;-webkit-font-smoothing:auto;background:var(--crema);color:var(--navy);font:450 var(--t-chico)/1.5 var(--texto)}
+.w27 img,.w27 svg{display:block}
+/* lo que el reset de Tailwind saca y la referencia usa por defecto del navegador */
+.w27 img{max-width:none}
+.w27 a{text-decoration:underline}
+.w27 .hero__pie ul{list-style:disc}
+.w27 button{cursor:pointer}
+.w27 h1,.w27 h2,.w27 h3,.w27 p,.w27 ul,.w27 ol{margin:0}
+.w27 a{color:inherit;text-underline-offset:5px}
+.w27 a:hover{color:var(--navy-medio)}
+.w27 :focus-visible{outline:3px solid var(--navy);outline-offset:3px}
+.w27 .sobre-navy :focus-visible{outline-color:var(--crema)}
+
+.w27 .titulo{font:400 var(--t-titulo)/.92 var(--display);text-transform:uppercase}
+.w27 .titulo--abre{line-height:1.02}          /* títulos que empiezan con ¿ */
+.w27 .principal{font-size:var(--t-principal);line-height:1.3}
+.w27 .medio{font-size:var(--t-medio);line-height:1.2}
+.w27 .sobre-navy{background:var(--navy);color:var(--crema)}
+.w27 .sobre-navy .principal{font-weight:400;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+
+/* botones */
+.w27 .boton{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:17px 48px;border-radius:999px;background:var(--boton);color:#fff;font-weight:600;font-size:26px;letter-spacing:.01em;text-decoration:none;white-space:nowrap}
+.w27 .boton:hover{background:#a5301b;color:#fff}
+.w27 .boton svg{flex:none;width:30px;height:30px;overflow:visible}
+.w27 .boton-menu{padding:11px 24px;border-radius:999px;background:var(--navy);color:#fff;font-weight:600;letter-spacing:.01em}
+.w27 .boton-menu:hover{background:#162b47;color:#fff}
+
+/* franja y encabezado */
+.w27 .franja{background:var(--navy);color:var(--crema);text-align:center;padding:10px 24px;font-weight:400;font-size:var(--t-letra)}
+.w27 .cab{display:flex;align-items:center;justify-content:space-between;gap:16px 32px;padding:14px var(--borde);border-bottom:1px solid var(--linea)}
+.w27 .cab__logo img{width:272px;height:auto;margin:-27px}   /* el SVG trae zona de protección */
+.w27 .cab nav{display:flex;align-items:center;gap:8px 32px}
+.w27 .cab nav a{text-decoration:none}
+.w27 .cab nav a:not(.boton-menu){padding:10px 0}
+.w27 .cab nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+.w27 .cab__menu{display:none}
+
+/* landing: todo comparte el mismo corte vertical */
+.w27 .fila{display:grid;grid-template-columns:var(--col-a) var(--col-b)}
+.w27 .foto{position:relative;overflow:hidden}
+.w27 .foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.w27 .hero__texto{padding:40px 24px 40px var(--borde);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.w27 .hero__texto .medio{margin-bottom:14px}
+.w27 .hero__pie{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.w27 .hero__pie ul{padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.w27 .hero__acciones{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.w27 .hero .foto{min-height:41vw}             /* que la hogaza no se corte en pantallas anchas */
+.w27 .hero .foto img{object-position:15% 50%}
+
+.w27 .nombre__texto{padding:72px var(--borde);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+.w27 .nombre__texto .principal{display:flex;flex-direction:column;gap:10px}
+.w27 .nombre__par{display:grid;grid-template-columns:60fr 40fr}
+.w27 .nombre__par .foto{min-height:41.34vw}   /* plato entero: 1016 × 1200 */
+.w27 .nombre__logo{background:var(--crema);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.w27 .nombre__logo img{flex:none;width:103%;height:auto;margin-top:15%}  /* misma medida y altura que la rebanada real */
+
+.w27 .pedir .foto{min-height:51.1vw}           /* bolsa entera: 481 × 590 */
+.w27 .pedir .foto img{object-position:50% 36%}
+.w27 .pedir__texto{padding:72px var(--borde) 72px 64px;display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.w27 .pedir__texto .medio{margin-bottom:24px}
+.w27 .pasos{list-style:none;padding:0;margin-bottom:36px;max-width:640px}
+.w27 .pasos li{display:flex;align-items:center;gap:20px;padding:18px 0;border-bottom:1px solid var(--linea-fuerte)}
+.w27 .pasos span{flex:0 0 1.3em;font:400 var(--t-paso)/1 var(--display)}
+
+.w27 .ig{border-top:1px solid var(--linea);padding:88px var(--borde)}
+.w27 .ig__cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:36px}
+.w27 .ig__cab a{padding:10px 0;font-size:var(--t-medio);font-weight:700}
+.w27 .ig__fotos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.w27 .ig__fotos img{width:100%;aspect-ratio:1;object-fit:cover}
+
+/* productos */
+.w27 .panes__cab{padding:80px var(--borde) 48px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
+.w27 .panes__cab .principal{max-width:22em;text-wrap:balance}
+.w27 .panes{padding:0 var(--borde) 96px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.w27 .pan{display:flex;flex-direction:column;background:var(--blanco);border-radius:14px;overflow:hidden}
+.w27 .pan__foto{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--blanco)}
+.w27 .pan__vacia{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:400 var(--t-paso)/1 var(--display);background:var(--linea)}
+.w27 .pan__texto{flex:1;display:flex;flex-direction:column;gap:6px;padding:20px 22px 24px}
+.w27 .pan h2{font-weight:700;font-size:var(--t-principal);line-height:1.3}
+.w27 .pan p{line-height:1.4;color:var(--navy-medio)}
+.w27 .pan .pan__peso{margin-top:auto;padding-top:8px;color:var(--navy)}
+.w27 .cierre{padding:72px var(--borde);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px}
+
+/* pie */
+.w27 .pie{border-top:1px solid var(--linea);padding:72px var(--borde) 28px}
+.w27 .pie__cols{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:48px 64px;font-size:var(--t-medio)}
+.w27 .pie__cols b{display:block;margin-bottom:8px}
+.w27 .pie__cols a{display:block;width:fit-content;padding:8px 0;text-decoration:none}
+.w27 .pie__cols a:hover{text-decoration:underline}
+.w27 .pie__legal{display:flex;justify-content:space-between;gap:8px 32px;margin-top:64px;padding-top:20px;border-top:1px solid var(--linea);font-size:var(--t-letra);color:var(--navy-medio)}
+
+@media (max-width:1100px){
+  .w27 .panes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .w27 .pie__cols{grid-template-columns:repeat(3,1fr)}
+  .w27 .pie__cols .titulo{grid-column:1/-1}
+  .w27 .boton{padding:17px 36px}
+}
+
+@media (min-width:861px) and (max-width:1240px){
+  .w27 .hero__texto .medio{font-size:18px;white-space:nowrap}
+  .w27 .nombre__texto{padding-block:48px;gap:28px}
+  .w27 .pedir__texto{padding-block:44px;gap:24px}
+  .w27 .pasos{margin-bottom:28px}
+  .w27 .pasos li{padding:12px 0}
+}
+/* notebooks con poca altura: "Pedí tu BROT" se ve sin hacer scroll */
+@media (min-width:861px) and (max-height:760px){
+  .w27 .cab{padding-block:4px}
+  .w27 .hero__texto{padding-block:26px;gap:20px}
+  .w27 .hero__texto .titulo{font-size:min(var(--t-titulo),11.4vh)}
+  .w27 .hero__pie{gap:18px}
+  .w27 .hero .foto{min-height:min(41vw,calc(100vh - 152px))}
+}
+
+/* celular y tablet vertical: una sola columna */
+@media (max-width:860px){
+  .w27{--borde:20px;--t-titulo:clamp(52px,17.7vw,64px);--t-principal:22px;--t-medio:20px;--t-paso:34px}
+  .w27 .franja{padding:9px 20px;line-height:1.35}
+  .w27 .franja .solo-ancho{display:none}
+  .w27 .cab{flex-wrap:wrap;padding:10px 20px;gap:0}
+  .w27 .cab__logo img{width:225px;margin:-18px -22px}
+  .w27 .cab__menu{display:block;min-height:44px;min-width:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:700;text-align:right;cursor:pointer}
+  .w27 .cab nav{display:none;flex:1 0 100%;flex-direction:column;align-items:stretch;gap:0;padding-top:10px}
+  .w27 .cab nav.abierto{display:flex}
+  .w27 .cab nav a:not(.boton-menu){padding:11px 0;font-size:20px;border-top:1px solid var(--linea)}
+  .w27 .cab nav .boton-menu{display:none}
+  .w27 .fila{grid-template-columns:minmax(0,1fr)}
+  .w27 .boton{display:flex;width:100%;gap:12px;padding:16.5px 24px;font-size:24px}
+  .w27 .boton svg{width:28px;height:28px}
+
+  .w27 .hero__texto{padding:32px 20px 28px;gap:20px}
+  .w27 .hero__texto .medio{margin-bottom:10px}
+  .w27 .hero__pie{align-items:stretch;gap:28px}
+  .w27 .hero__pie ul{gap:8px}
+  .w27 .hero__acciones{flex-direction:column;gap:4px}
+  .w27 .hero__acciones a:last-child{padding:10px 0 0}
+  .w27 .hero .foto{min-height:0;aspect-ratio:4/3}
+  .w27 .hero .foto img{object-position:50% 50%}
+
+  .w27 .nombre__texto{padding:52px 20px 32px;gap:20px}
+  .w27 .nombre__texto .principal{gap:8px}
+  .w27 .nombre__par{grid-template-columns:1fr 1fr}
+  .w27 .nombre__par .foto{min-height:0;aspect-ratio:1016/1200}
+  .w27 .nombre__logo img{width:67.5%;margin-top:10.3%}
+
+  .w27 .pedir .foto{order:2;min-height:0;aspect-ratio:481/590}
+  .w27 .pedir__texto{padding:44px 20px 52px;gap:16px}
+  .w27 .pedir__texto .medio{margin-bottom:16px}
+  .w27 .pedir__texto br{display:none}
+  .w27 .pasos{margin-bottom:30px;max-width:none}
+  .w27 .pasos li{padding:16px 0}
+
+  .w27 .ig{padding:52px 20px}
+  .w27 .ig__cab{display:block;margin-bottom:14px}
+  .w27 .ig__cab a{display:inline-block;margin-top:6px}
+  .w27 .ig__fotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .w27 .ig__fotos a:nth-child(5){display:none}
+
+  .w27 .panes__cab{padding:44px 20px 28px}
+  .w27 .panes{padding-bottom:52px}
+  .w27 .cierre{padding:48px 20px}
+  .w27 .pie{padding:48px 20px 24px}
+  .w27 .pie__cols{grid-template-columns:auto auto;justify-content:space-between;gap:16px}
+  .w27 .pie__cols .titulo{margin-bottom:16px}
+  .w27 .pie__cols a{padding:11px 0}
+  .w27 .pie__cols .solo-ancho{display:none}
+  .w27 .pie__legal{margin-top:32px;padding-top:16px}
+}
+@media (max-width:600px){.w27 .panes{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html:has(.w27){scroll-behavior:auto}}

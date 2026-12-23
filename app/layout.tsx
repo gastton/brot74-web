@@ -44,7 +44,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${hanken.variable} ${jost.variable}`}>
+    // data-scroll-behavior: el scroll suave (web2027.css) es solo para las anclas, no al cambiar de página.
+    <html lang="es" className={`${hanken.variable} ${jost.variable}`} data-scroll-behavior="smooth">
       <body className="min-h-screen bg-cream antialiased">
         {children}
         <SiteAnalytics />
