@@ -64,9 +64,9 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
         </div>
         <div className="nombre__par">
           <div className="foto aparece">
-            <Image src={`${IMG}/landing-rebanada.jpg`} alt="Rebanada de EL BROT servida en un plato" fill sizes="(min-width: 861px) 35vw, 50vw" />
+            <Image src={`${IMG}/landing-rebanada-aire.jpg`} alt="Rebanada de EL BROT servida en un plato" fill sizes="(min-width: 861px) 35vw, 50vw" />
           </div>
-          {/* La rebanada del logo coincide en tamaño y altura con la de la foto: si cambia la foto, ajustar .nombre__logo img. */}
+          {/* La rebanada del logo coincide en tamaño y altura con la de la foto: si cambia la foto, ajustar .nombre__logo img. "-aire": la foto de la entrega con margen de madera agregado, para que el plato no toque el borde. */}
           <div className="nombre__logo">
             <Image
               src="/assets/web-2027/logo/logo-apilado-navy.svg"

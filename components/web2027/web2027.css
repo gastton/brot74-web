@@ -80,9 +80,9 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .w27 .nombre__texto{padding:72px var(--borde);display:flex;flex-direction:column;justify-content:space-between;gap:48px}
 .w27 .nombre__texto .principal{display:flex;flex-direction:column;gap:16px;max-width:29em;text-wrap:pretty}
 .w27 .nombre__par{display:grid;grid-template-columns:60fr 40fr}
-.w27 .nombre__par .foto{min-height:41.34vw}   /* plato entero: 1016 × 1200 */
+.w27 .nombre__par .foto{min-height:41.34vw}   /* plato entero: 1270 × 1500 */
 .w27 .nombre__logo{background:var(--crema);overflow:hidden;display:flex;align-items:center;justify-content:center}
-.w27 .nombre__logo img{flex:none;width:103%;height:auto;margin-top:15%}  /* misma medida y altura que la rebanada real */
+.w27 .nombre__logo img{flex:none;width:95.3%;height:auto;margin-top:13.9%}  /* misma medida y altura que la rebanada real */
 
 /* tres datos cortos: el respiro antes de Cómo pedir */
 .w27 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -234,8 +234,8 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
   .w27 .nombre__texto{padding:64px 24px 48px;gap:28px}
   .w27 .nombre__par{grid-template-columns:1fr 1fr}
-  .w27 .nombre__par .foto{min-height:0;aspect-ratio:1016/1200}
-  .w27 .nombre__logo img{width:67.5%;margin-top:10.3%}
+  .w27 .nombre__par .foto{min-height:0;aspect-ratio:1270/1500}
+  .w27 .nombre__logo img{width:62.4%;margin-top:9.5%}
 
   .w27 .tres{grid-template-columns:minmax(0,1fr)}
   .w27 .tres div{padding:32px 24px 34px}
