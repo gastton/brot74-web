@@ -1,18 +1,34 @@
 import Image from "next/image";
 import PedirLink, { type PedirStatus } from "@/components/web2027/PedirLink";
 import SiteShell from "@/components/web2027/SiteShell";
+import { FLOUR_LABELS, FLOUR_TYPES, flourLevel, type FlourType } from "@/lib/flourType";
 
-// v80 · /productos 2027: catálogo fijo con los productos y las fotos del admin.
-// Referencia: _design/design_cambios_v80/pantallas_actualizadas/productos.html.
+// v81 · /productos 2027: catálogo fijo con los productos y las fotos del admin.
+// Referencia: _design/design_cambios_v81/pantallas_actualizadas/productos.html.
 export interface ProductoEditorial {
   id: number;
   name: string;
   description: string;
   weight: string;
+  ingredients: string;
+  flourType: string; // "" = sin dato: la tarjeta no muestra la escala
   imageUrl: string;
   focalX: number;
   focalY: number;
   imageScale: number;
+}
+
+function EscalaHarina({ value }: { value: string }) {
+  const level = flourLevel(value);
+  if (level === 0) return null;
+  return (
+    <p className="escala">
+      <span aria-hidden="true">
+        {FLOUR_TYPES.map((t, i) => <i key={t} className={i < level ? `paso-${i + 1}` : undefined} />)}
+      </span>
+      {FLOUR_LABELS[value as FlourType]}
+    </p>
+  );
 }
 
 function Pan({ p, eager }: { p: ProductoEditorial; eager: boolean }) {
@@ -37,9 +53,11 @@ function Pan({ p, eager }: { p: ProductoEditorial; eager: boolean }) {
         )}
       </div>
       <div className="pan__texto">
+        <EscalaHarina value={p.flourType} />
         <h2>{p.name}</h2>
         {p.description && <p>{p.description}</p>}
         {p.weight && <p className="pan__peso">{p.weight}</p>}
+        {p.ingredients && <p className="pan__ing"><b>Ingredientes</b> {p.ingredients}</p>}
       </div>
     </article>
   );

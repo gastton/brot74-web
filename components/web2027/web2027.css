@@ -1,5 +1,5 @@
-/* v80 · Web 2027: landing, /productos y /grupo (Anton e Inter, crema, navy y bermellón).
-   Conversión de _design/design_cambios_v80/pantallas_actualizadas/styles.css.
+/* v81 · Web 2027: landing, /productos y /grupo (Anton e Inter, crema, navy y bermellón).
+   Conversión de _design/design_cambios_v81/pantallas_actualizadas/styles.css.
    Todo cuelga de .w27 (components/web2027/Web2027.tsx) para no pisar el flujo
    de pedidos, /admin ni /como-se-hizo, que siguen con globals.css. */
 body:has(.w27){background:#f2ece0}
@@ -109,7 +109,9 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
 .w27 .ig{border-top:1px solid var(--linea);padding:128px var(--borde)}
 .w27 .ig__cab{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:36px}
-.w27 .ig__cab a{padding:10px 0;font-size:var(--t-chico);font-weight:600}
+.w27 .ig__cab a{display:inline-flex;align-items:center;gap:11px;padding:10px 0;font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.01em;text-decoration:none}
+.w27 .ig__cab a:hover{text-decoration:underline}
+.w27 .ig__cab svg{width:32px;height:32px}
 .w27 .ig__fotos{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
 .w27 .ig__fotos img{width:100%;aspect-ratio:1;object-fit:cover}
 
@@ -117,13 +119,29 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .w27 .panes__cab{padding:96px var(--borde) 64px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px}
 .w27 .panes__cab .principal{max-width:22em;text-wrap:balance}
 .w27 .panes{padding:0 var(--borde) 128px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-.w27 .pan{display:flex;flex-direction:column;background:var(--blanco);overflow:hidden}
+.w27 .pan{display:grid;grid-row:span 6;grid-template-rows:subgrid;row-gap:0;background:var(--blanco);border-radius:14px;overflow:hidden}
 .w27 .pan__foto{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--blanco)}
 .w27 .pan__vacia{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font:400 var(--t-paso)/1 var(--display);background:var(--linea)}
-.w27 .pan__texto{flex:1;display:flex;flex-direction:column;gap:6px;padding:20px 22px 24px}
+.w27 .pan__texto{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:6px;padding:20px 22px 24px}
+/* cada dato en su renglón, aunque falte alguno (por ejemplo, sin harina cargada) */
+.w27 .pan .escala{grid-row:1}
+.w27 .pan h2{grid-row:2}
+.w27 .pan h2+p{grid-row:3}
+.w27 .pan .pan__peso{grid-row:4}
+.w27 .pan .pan__ing{grid-row:5}
 .w27 .pan h2{font-weight:600;font-size:18px;line-height:1.3}
 .w27 .pan p{line-height:1.4;color:var(--texto-suave)}
-.w27 .pan .pan__peso{margin-top:auto;padding-top:8px;color:var(--navy)}
+/* escala de harina: blanco → semi integral → integral (colores de producción) */
+.w27 .pan .escala{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:var(--t-letra);line-height:1.3}
+.w27 .escala span{display:flex;gap:4px}
+.w27 .escala i{width:22px;height:8px;box-shadow:inset 0 0 0 1px var(--linea-fuerte)}
+.w27 .escala .paso-1{background:#e3d3b4;box-shadow:none}
+.w27 .escala .paso-2{background:#b08156;box-shadow:none}
+.w27 .escala .paso-3{background:#5e3f2a;box-shadow:none}
+.w27 .pan .pan__peso{padding-top:4px;color:var(--navy)}
+
+.w27 .pan .pan__ing{margin-top:12px;padding-top:14px;border-top:1px solid var(--linea);font-size:var(--t-letra);line-height:1.5}
+.w27 .pan__ing b{display:block;font-weight:600;color:var(--navy)}
 .w27 .cierre{padding:96px var(--borde);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px 40px}
 
 /* grupo: una columna, pensada para el celular (se llega desde un link de WhatsApp) */
@@ -239,7 +257,7 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   .w27 .grupo .medio{margin-top:28px}
   .w27 .ig{padding:72px 24px}
   .w27 .ig__cab{display:block;margin-bottom:20px}
-  .w27 .ig__cab a{display:inline-block;margin-top:6px}
+  .w27 .ig__cab a{margin-top:6px}
   .w27 .ig__fotos{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .w27 .ig__fotos a:nth-child(5){display:none}
 

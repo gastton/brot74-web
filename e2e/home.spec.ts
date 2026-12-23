@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 /**
- * Landing y /productos de la web 2027 (v79), con "Pedidos online" apagado
+ * Landing y /productos de la web 2027 (v81), con "Pedidos online" apagado
  * (default, sin fila en la base): todos los botones de pedir llevan a /grupo.
  * El flujo de fechas sigue andando por URL (lo usa checkout-mp.spec.ts).
  */
@@ -36,6 +36,15 @@ test("el pie de la landing muestra la localidad y el Instagram", async ({ page }
   const footer = page.locator("footer.pie");
   await expect(footer).toContainText("Mendiolaza, Córdoba");
   await expect(footer.getByRole("link", { name: "Instagram" })).toHaveAttribute("href", "https://www.instagram.com/brot.74");
+});
+
+test("la sección de Instagram muestra las cinco fotos y el link a la cuenta", async ({ page }) => {
+  await page.goto("/");
+
+  const link = page.locator(".ig__cab").getByRole("link", { name: "BROT 74 en Instagram" });
+  await expect(link).toHaveText("brot.74");
+  await expect(link).toHaveAttribute("href", "https://www.instagram.com/brot.74");
+  await expect(page.locator(".ig__fotos img")).toHaveCount(5);
 });
 
 test("en celular el menú abre, y se cierra al tocar un link", async ({ page }) => {

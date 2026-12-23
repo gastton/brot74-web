@@ -29,6 +29,8 @@ export default async function Page() {
     name: p.name,
     description: p.description,
     weight: p.weight,
+    ingredients: p.ingredients,
+    flourType: p.flourType,
     imageUrl: p.imageUrl,
     focalX: p.focalX,
     focalY: p.focalY,

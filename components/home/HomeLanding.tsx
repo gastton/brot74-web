@@ -11,14 +11,14 @@ export type LandingStatus = PedirStatus;
 const IMG = "/assets/web-2027/img";
 
 const INSTAGRAM_PHOTOS = [
-  { src: `${IMG}/ig-1-hogaza.jpg`, alt: "Hogaza sobre la rejilla, recién horneada", width: 700, height: 700 },
-  { src: `${IMG}/ig-2-pan-dulce.jpg`, alt: "Pan dulce de masa madre sobre un plato", width: 553, height: 691 },
-  { src: `${IMG}/ig-3-el-brot.jpg`, alt: "EL BROT cortado en rebanadas", width: 700, height: 700 },
-  { src: `${IMG}/ig-4-rodajas.jpg`, alt: "Panera con panes en rebanadas", width: 700, height: 700 },
-  { src: `${IMG}/ig-5-canasta.jpg`, alt: "Panes enteros en una canasta", width: 700, height: 700 },
+  { src: `${IMG}/ig-1-hogaza.jpg`, alt: "Hogaza cortada al medio, con la miga a la vista", width: 900, height: 900 },
+  { src: `${IMG}/ig-2-semillas.jpg`, alt: "Pancito con semillas en un plato, con luz de ventana", width: 900, height: 900 },
+  { src: `${IMG}/ig-3-baguette.jpg`, alt: "Baguette de masa madre sobre una mesa de madera clara", width: 900, height: 900 },
+  { src: `${IMG}/ig-4-dtox.jpg`, alt: "Bollitos de cúrcuma recién salidos del horno", width: 900, height: 900 },
+  { src: `${IMG}/ig-5-pandulce.jpg`, alt: "Porción de pan dulce en un plato", width: 900, height: 900 },
 ];
 
-// v80 · Landing 2027. Referencia: _design/design_cambios_v80/pantallas_actualizadas/landing.html.
+// v81 · Landing 2027. Referencia: _design/design_cambios_v81/pantallas_actualizadas/landing.html.
 export default function HomeLanding({ status, mpCheckout }: { status: LandingStatus; mpCheckout: boolean }) {
   // Con "Pedidos online" prendido los pasos son los del flujo de fechas.
   const steps = status.onlineOrders ? howItWorksSteps(mpCheckout) : GROUP_STEPS;
@@ -135,7 +135,14 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
       <section className="ig" aria-labelledby="ig">
         <div className="ig__cab">
           <h2 className="titulo titulo--2" id="ig">Seguinos en Instagram</h2>
-          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@brot.74</a>
+          <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="BROT 74 en Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2">
+              <rect x="2.1" y="2.1" width="19.8" height="19.8" rx="5.6" />
+              <circle cx="12" cy="12" r="4.6" />
+              <circle cx="17.9" cy="6.1" r="1.45" fill="currentColor" stroke="none" />
+            </svg>
+            brot.74
+          </a>
         </div>
         <div className="ig__fotos aparece">
           {INSTAGRAM_PHOTOS.map((photo) => (
