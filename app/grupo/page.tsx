@@ -40,6 +40,7 @@ const HOW_IT_WORKS = [
 
 // v75: un grupo por zona. Sin link de una zona, su fila queda en gris con
 // "Muy pronto"; sin ningún link, el texto de Instagram.
+// v76: las zonas van primero, en un bloque crema; "Cómo funciona" queda debajo.
 export default function GrupoPage() {
   const inviteUrls = getGroupInviteUrls();
   const zones: { zone: GroupZone; name: string; localities: string; href: string | null }[] = [
@@ -50,74 +51,74 @@ export default function GrupoPage() {
 
   return (
     <main className="min-h-screen bg-white flex justify-center">
-      <div className="w-full max-w-[480px] px-5 pt-[18px] pb-[30px]">
-        <div className="pb-[30px]">
-          <Image
-            src="/assets/logo-sello-mono-navy-transparente.png"
-            alt="BROT 74"
-            width={2400}
-            height={2400}
-            sizes="96px"
-            priority
-            style={{ width: "96px", height: "auto", display: "block" }}
-          />
+      <div className="w-full max-w-[560px] px-5 pt-[18px] pb-[30px]">
+        <Image
+          src="/assets/logo-sello-mono-navy-transparente.png"
+          alt="BROT 74"
+          width={2400}
+          height={2400}
+          sizes="72px"
+          priority
+          style={{ width: "72px", height: "auto", display: "block" }}
+        />
 
-          <h1 className="brot-h" style={{ fontSize: "44px", marginTop: "18px" }}>
-            Sumate al grupo de <span className="text-amber whitespace-nowrap">BROT 74</span>
-          </h1>
+        <h1 className="brot-h" style={{ fontSize: "44px", marginTop: "18px" }}>
+          Sumate al grupo de <span className="text-amber whitespace-nowrap">BROT 74</span>
+        </h1>
 
-          <p className="text-[16px] leading-[1.5] text-stone mt-[14px] mb-0">
-            Panes sin conservantes ni aditivos. <span className="whitespace-nowrap">Preventa semanal.</span>
-          </p>
-
-          <h2 className="brot-mlabel brot-mlabel-amber mt-[22px] mb-0">Cómo funciona</h2>
-          <ol className="list-none m-0 p-0 mt-[6px]">
-            {HOW_IT_WORKS.map((item, i) => (
-              <li
-                key={item}
-                className="flex gap-3 py-[14px] text-[16px] leading-[1.4] text-navy"
-                style={{ borderBottom: i < HOW_IT_WORKS.length - 1 ? "var(--brot-hair-soft)" : undefined }}
-              >
-                <span className="flex-none w-3 text-amber-ink font-medium" aria-hidden="true">{i + 1}</span>
-                {item}
-              </li>
-            ))}
-          </ol>
-        </div>
+        <p className="text-[16px] leading-[1.5] text-stone mt-[14px] mb-0">
+          Panes sin conservantes ni aditivos. <span className="whitespace-nowrap">Preventa semanal.</span>
+        </p>
 
         {anyInvite ? (
           <>
-            <h2 className="brot-mlabel brot-mlabel-amber mt-0 mb-0">Elegí tu zona</h2>
-            <ul className="gzl">
-              {zones.map(({ zone, name, localities, href }) => {
-                return (
-                  <li key={zone} className={href ? "gz" : "gz off"}>
-                    <div>
-                      <span className="zb">{name}</span>
-                      <div className="zl">
-                        {localities.split(" / ").map((place, i) => (
-                          <Fragment key={place}>
-                            {i > 0 && " / "}
-                            <span>{place}</span>
-                          </Fragment>
-                        ))}
+            <section className="gzone">
+              <h2 className="gzh">Elegí tu zona</h2>
+              <ul className="gzl">
+                {zones.map(({ zone, name, localities, href }) => {
+                  return (
+                    <li key={zone} className={href ? "gz" : "gz off"}>
+                      <div>
+                        <span className="zb">{name}</span>
+                        <div className="zl">
+                          {localities.split(" / ").map((place, i) => (
+                            <Fragment key={place}>
+                              {i > 0 && " / "}
+                              <span>{place}</span>
+                            </Fragment>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                    {href ? <JoinGroupLink href={href} zone={zone} zoneName={name} /> : <span className="gsoon2">Muy pronto</span>}
-                  </li>
-                );
-              })}
-            </ul>
+                      {href ? <JoinGroupLink href={href} zone={zone} zoneName={name} /> : <span className="gsoon2">Muy pronto</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
             <p className="text-center text-[14px] leading-[1.4] text-stone mt-[16px] mb-0">
               Solo escribo yo. Podés salir cuando quieras.
             </p>
           </>
         ) : (
-          <p className="text-center text-[16px] leading-[1.5] text-navy m-0">
+          <p className="text-center text-[16px] leading-[1.5] text-navy mt-[24px] mb-0">
             Escribinos por Instagram{" "}
             <a href="https://www.instagram.com/brot.74" className="underline" rel="noopener">@brot.74</a> para sumarte.
           </p>
         )}
+
+        <h2 className="brot-mlabel brot-mlabel-amber mt-[36px] mb-0">Cómo funciona</h2>
+        <ol className="list-none m-0 p-0 mt-[6px]">
+          {HOW_IT_WORKS.map((item, i) => (
+            <li
+              key={item}
+              className="flex gap-3 py-[14px] text-[16px] leading-[1.4] text-navy"
+              style={{ borderBottom: i < HOW_IT_WORKS.length - 1 ? "var(--brot-hair-soft)" : undefined }}
+            >
+              <span className="flex-none w-3 text-amber-ink font-medium" aria-hidden="true">{i + 1}</span>
+              {item}
+            </li>
+          ))}
+        </ol>
       </div>
     </main>
   );

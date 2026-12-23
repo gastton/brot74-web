@@ -31,3 +31,10 @@ test("/grupo tiene el botón al grupo de Zona norte y Zona sur 'Muy pronto'", as
   await expect(page.locator(".gz.off")).toContainText("Muy pronto");
   await expect(page.getByRole("link", { name: "Ver panes y hacer un pedido" })).toHaveCount(0);
 });
+
+// v76: quien llega desde "Pedí tu BROT" viene a unirse: las zonas van antes de "Cómo funciona".
+test("/grupo muestra 'Elegí tu zona' antes de 'Cómo funciona'", async ({ page }) => {
+  await page.goto("/grupo");
+
+  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["Elegí tu zona", "Cómo funciona"]);
+});
