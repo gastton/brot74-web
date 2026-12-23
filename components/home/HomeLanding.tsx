@@ -85,7 +85,7 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
         </div>
         <div className="pedir__texto">
           <div>
-            <p className="medio">MENDIOLAZA · VILLA ALLENDE</p>
+            <p className="medio">ZONA NORTE · ZONA SUR</p>
             <h2 className="titulo">Cómo <br />pedir</h2>
           </div>
           <div>

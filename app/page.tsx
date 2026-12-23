@@ -7,7 +7,7 @@ import { getFeatureFlags } from "@/lib/featureFlags";
 // sigue siendo la del layout.
 export const metadata: Metadata = {
   title: "BROT 74 · Pan de masa madre · Sierras Chicas",
-  description: "Panes de fermentación natural, por pedido. Entregas los sábados en Mendiolaza y Villa Allende.",
+  description: "Panes de fermentación natural, por pedido. Entregas los sábados en Zona norte (Mendiolaza, Villa Allende) y Zona sur (Alta Gracia).",
 };
 
 export const viewport: Viewport = { themeColor: "#1f3a5f" };
