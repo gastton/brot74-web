@@ -41,7 +41,6 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
               <PedirLink status={status} measure />
               <Link href="/productos">Ver los panes</Link>
             </div>
-            {!status.onlineOrders && <p className="hero__nota">Los pedidos van por WhatsApp.</p>}
           </div>
         </div>
         <div className="foto">

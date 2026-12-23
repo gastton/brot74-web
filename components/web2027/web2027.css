@@ -74,7 +74,6 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .w27 .hero__pie{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
 .w27 .hero__pie ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
 .w27 .hero__acciones{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
-.w27 .hero__nota{margin-top:-10px;font-size:var(--t-letra);color:var(--texto-suave)}
 .w27 .hero .foto{min-height:41vw}             /* que la hogaza no se corte en pantallas anchas */
 .w27 .hero .foto img{object-position:50% 50%}
 
@@ -187,7 +186,6 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   .w27 .hero__pie{align-items:stretch;gap:28px}
   .w27 .hero__acciones{flex-direction:column;gap:4px}
   .w27 .hero__acciones a:last-child{padding:10px 0 0}
-  .w27 .hero__nota{margin-top:-14px;text-align:center}
   .w27 .barra{display:block;position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;transform:translateY(calc(100% + 28px));transition:transform .35s cubic-bezier(.2,.7,.2,1);visibility:hidden}
   .w27 .barra.visible{transform:none;visibility:visible}
   .w27 .barra .boton{box-shadow:0 6px 20px rgba(31,58,95,.28)}
