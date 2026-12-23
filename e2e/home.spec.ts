@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 /**
- * Landing y /productos de la web 2027 (v77), con "Pedidos online" apagado
+ * Landing y /productos de la web 2027 (v79), con "Pedidos online" apagado
  * (default, sin fila en la base): todos los botones de pedir llevan a /grupo.
  * El flujo de fechas sigue andando por URL (lo usa checkout-mp.spec.ts).
  */
@@ -25,8 +25,9 @@ test("con pedidos online apagado, la landing cuenta el pedido por el grupo", asy
   await page.goto("/");
 
   await expect(page.getByText(/Elegí tu BROT|Tu próximo BROT/)).toHaveCount(0);
+  await expect(page.locator(".pasos li")).toHaveCount(4);
   await expect(page.locator("#pedir")).toContainText("Pedí por privado");
-  await expect(page.locator("#pedir").getByRole("link", { name: "Sumate al grupo" })).toHaveAttribute("href", "/grupo");
+  await expect(page.locator("#pedir").getByRole("link", { name: "Pedí tu BROT" })).toHaveAttribute("href", "/grupo");
 });
 
 test("el pie de la landing muestra la localidad y el Instagram", async ({ page }) => {
@@ -59,4 +60,39 @@ test("/productos lleva a /grupo y sus links vuelven a las secciones de la landin
   await page.locator("#menu").getByRole("link", { name: "Por qué BROT 74" }).click();
   await expect(page).toHaveURL(/\/#nombre$/);
   await expect(page.locator("#nombre")).toBeInViewport();
+});
+
+test("la franja muestra la próxima horneada, o avisa que la fecha sale en el grupo", async ({ page }) => {
+  await page.goto("/");
+
+  await expect(page.locator(".franja")).toHaveText(
+    /^(Próxima horneada: .+ de .+\.|La próxima fecha la avisamos en el grupo\.)$/
+  );
+});
+
+test("el encabezado se esconde al bajar y vuelve al subir", async ({ page }) => {
+  await page.goto("/");
+
+  const header = page.locator("header.cab");
+  // Se repite el gesto: el primero puede llegar antes de que hidrate la página.
+  await expect(async () => {
+    await page.mouse.wheel(0, 500);
+    await expect(header).not.toBeInViewport({ timeout: 600 });
+  }).toPass();
+  await page.mouse.wheel(0, -300);
+  await expect(header).toBeInViewport();
+});
+
+test("en celular la barra de pedir aparece solo si no hay otro botón a la vista", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const bar = page.locator(".barra");
+  await expect(bar).toBeHidden();
+  await page.locator("#nombre").scrollIntoViewIfNeeded();
+  await page.locator(".tres").scrollIntoViewIfNeeded();
+  await expect(bar).toBeVisible();
+  await expect(bar.getByRole("link", { name: "Pedí tu BROT" })).toHaveAttribute("href", "/grupo");
+  await page.locator("#pedir .boton").scrollIntoViewIfNeeded();
+  await expect(bar).toBeHidden();
 });

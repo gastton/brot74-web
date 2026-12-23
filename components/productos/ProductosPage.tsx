@@ -2,8 +2,8 @@ import Image from "next/image";
 import PedirLink, { type PedirStatus } from "@/components/web2027/PedirLink";
 import SiteShell from "@/components/web2027/SiteShell";
 
-// v78 · /productos 2027: catálogo fijo con los productos y las fotos del admin.
-// Referencia: _design/design_cambios_v78/pantallas_actualizadas/productos.html.
+// v79 · /productos 2027: catálogo fijo con los productos y las fotos del admin.
+// Referencia: _design/design_cambios_v79/pantallas_actualizadas/productos.html.
 export interface ProductoEditorial {
   id: number;
   name: string;
@@ -18,7 +18,7 @@ export interface ProductoEditorial {
 function Pan({ p, eager }: { p: ProductoEditorial; eager: boolean }) {
   const focal = `${p.focalX}% ${p.focalY}%`;
   return (
-    <article className="pan" id={`producto-${p.id}`}>
+    <article className="pan aparece" id={`producto-${p.id}`}>
       <div className="pan__foto">
         {p.imageUrl ? (
           <Image

@@ -1,19 +1,19 @@
 import localFont from "next/font/local";
 
-// v77: fuentes de la web 2027 (OFL, licencia junto a los woff2). Se cargan acá y
+// v79: fuentes de la web 2027 (OFL, licencias junto a los woff2). Se cargan acá y
 // no en app/layout.tsx para que solo las precarguen la landing y /productos.
-const gothic = localFont({
-  src: "../../public/assets/web-2027/fonts/special-gothic-latin-wght-normal.woff2",
-  weight: "400 700",
-  variable: "--font-gothic",
-  display: "swap",
-});
-
-const gothicCondensed = localFont({
-  src: "../../public/assets/web-2027/fonts/special-gothic-condensed-one-latin-400-normal.woff2",
+const anton = localFont({
+  src: "../../public/assets/web-2027/fonts/anton-latin-400-normal.woff2",
   weight: "400",
-  variable: "--font-gothic-cond",
+  variable: "--font-anton",
   display: "swap",
 });
 
-export const web2027Fonts = `${gothic.variable} ${gothicCondensed.variable}`;
+const inter = localFont({
+  src: "../../public/assets/web-2027/fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+export const web2027Fonts = `${anton.variable} ${inter.variable}`;

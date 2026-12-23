@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import HomeClient from "./HomeClient";
 import { getOpenSlots } from "@/lib/openSlots";
 import { getFeatureFlags } from "@/lib/featureFlags";
+import { nextBake } from "@/lib/nextBake";
 
 // v77: título y descripción de la web 2027. La vista previa al compartir (openGraph)
 // sigue siendo la del layout.
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#1f3a5f" };
 
-// v59: con "Pedidos online" prendido, la landing muestra si hay una fecha abierta
-// (botón "Elegí tu BROT" / "Tu próximo BROT"). El estado se calcula en el servidor con la misma fuente que el flujo de
+// La franja muestra la próxima fecha abierta, y con "Pedidos online" prendido el
+// botón depende de si la hay ("Elegí tu BROT" / "Tu próximo BROT"). El estado se calcula en el servidor con la misma fuente que el flujo de
 // pedidos (getOpenSlots), así el HTML ya llega con el estado correcto y no parpadea.
 export const dynamic = "force-dynamic";
 
@@ -25,7 +26,7 @@ export default async function Page() {
     getFeatureFlags(),
   ]);
   const landingStatus = {
-    open: slots.length > 0,
+    nextBake: nextBake(slots[0]),
     onlineOrders: flags.onlineOrders,
   };
   return <HomeClient landingStatus={landingStatus} mpCheckout={flags.mpCheckout} />;

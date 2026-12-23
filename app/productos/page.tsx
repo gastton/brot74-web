@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import ProductosPage, { type ProductoEditorial } from "@/components/productos/ProductosPage";
 import { prisma } from "@/lib/db";
 import { getFeatureFlags } from "@/lib/featureFlags";
+import { nextBake } from "@/lib/nextBake";
 import { getOpenSlots } from "@/lib/openSlots";
 
 // Catálogo fijo de productos, siempre igual (el flujo de pedidos solo los muestra
@@ -34,5 +35,5 @@ export default async function Page() {
     imageScale: p.imageScale,
   }));
 
-  return <ProductosPage products={items} status={{ onlineOrders: flags.onlineOrders, open: openSlots.length > 0 }} />;
+  return <ProductosPage products={items} status={{ onlineOrders: flags.onlineOrders, nextBake: nextBake(openSlots[0]) }} />;
 }

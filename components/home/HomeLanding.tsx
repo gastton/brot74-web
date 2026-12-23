@@ -11,17 +11,17 @@ export type LandingStatus = PedirStatus;
 const IMG = "/assets/web-2027/img";
 
 const INSTAGRAM_PHOTOS = [
-  { src: `${IMG}/ig-1-hogaza.jpg`, alt: "Hogaza sobre una tabla de madera", width: 700, height: 700 },
-  { src: `${IMG}/ig-2-masa-madre.jpg`, alt: "Masa madre estirándose en hilos", width: 768, height: 1095 },
+  { src: `${IMG}/ig-1-hogaza.jpg`, alt: "Hogaza sobre la rejilla, recién horneada", width: 700, height: 700 },
+  { src: `${IMG}/ig-2-pan-dulce.jpg`, alt: "Pan dulce de masa madre sobre un plato", width: 553, height: 691 },
   { src: `${IMG}/ig-3-el-brot.jpg`, alt: "EL BROT cortado en rebanadas", width: 700, height: 700 },
   { src: `${IMG}/ig-4-rodajas.jpg`, alt: "Panera con panes en rebanadas", width: 700, height: 700 },
   { src: `${IMG}/ig-5-canasta.jpg`, alt: "Panes enteros en una canasta", width: 700, height: 700 },
 ];
 
-// v78 · Landing 2027. Referencia: _design/design_cambios_v78/pantallas_actualizadas/landing.html.
+// v79 · Landing 2027. Referencia: _design/design_cambios_v79/pantallas_actualizadas/landing.html.
 export default function HomeLanding({ status, mpCheckout }: { status: LandingStatus; mpCheckout: boolean }) {
   // Con "Pedidos online" prendido los pasos son los del flujo de fechas.
-  const steps = status.onlineOrders ? howItWorksSteps(mpCheckout).map((s) => ({ lead: s.t, rest: "" })) : GROUP_STEPS;
+  const steps = status.onlineOrders ? howItWorksSteps(mpCheckout) : GROUP_STEPS;
 
   return (
     <SiteShell page="home" status={status}>
@@ -41,12 +41,13 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
               <PedirLink status={status} measure />
               <Link href="/productos">Ver los panes</Link>
             </div>
+            {!status.onlineOrders && <p className="hero__nota">Los pedidos van por WhatsApp.</p>}
           </div>
         </div>
         <div className="foto">
           <Image
             src={`${IMG}/landing-hero.jpg`}
-            alt="Hogaza de masa madre sobre la rejilla, recién horneada"
+            alt="Hogaza de masa madre sobre una tabla de madera oscura"
             fill
             sizes="(min-width: 861px) 59vw, 100vw"
             preload
@@ -58,12 +59,12 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
         <div className="nombre__texto">
           <h2 className="titulo titulo--abre">¿Por qué<br />BROT 74?</h2>
           <div className="principal">
-            <p><b>Brot</b> es pan en alemán.</p>
-            <p><b>74</b>, la hidratación de nuestra masa madre.</p>
+            <p>Buscábamos una palabra que hablara de pan y tuviera identidad propia. <b>Brot</b> significa pan en alemán, y en Alemania el pan es cultura, tradición y vida cotidiana.</p>
+            <p><b>74</b> es la hidratación de nuestra masa madre. Nuestra identidad está en ese número.</p>
           </div>
         </div>
         <div className="nombre__par">
-          <div className="foto">
+          <div className="foto aparece">
             <Image src={`${IMG}/landing-rebanada.jpg`} alt="Rebanada de EL BROT servida en un plato" fill sizes="(min-width: 861px) 35vw, 50vw" />
           </div>
           {/* La rebanada del logo coincide en tamaño y altura con la de la foto: si cambia la foto, ajustar .nombre__logo img. */}
@@ -79,8 +80,24 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
         </div>
       </section>
 
+      <section className="tres" aria-label="Cómo trabajamos">
+        <div>
+          <h2 className="titulo titulo--2">Pocos panes</h2>
+          <p>Horneamos por tandas y para fechas fijas.</p>
+          <Link href="/productos">Ver los panes</Link>
+        </div>
+        <div>
+          <h2 className="titulo titulo--2">Por pedido</h2>
+          <p>Nos pedís antes, así tu BROT sale recién hecho.</p>
+        </div>
+        <div>
+          <h2 className="titulo titulo--2">En tu casa</h2>
+          <p>Te lo llevamos el día de entrega. Si preferís, pasás a buscarlo.</p>
+        </div>
+      </section>
+
       <section className="fila pedir" id="pedir">
-        <div className="foto">
+        <div className="foto aparece">
           <Image src={`${IMG}/landing-bolsa.jpg`} alt="Bolsa kraft con bollitos, lista para entregar" fill sizes="(min-width: 861px) 42vw, 100vw" />
         </div>
         <div className="pedir__texto">
@@ -90,12 +107,29 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
           </div>
           <div>
             <ol className="pasos">
-              {steps.map(({ lead, rest }, i) => (
-                <li key={lead} className="principal"><span aria-hidden="true">0{i + 1}</span><p><b>{lead}</b>{rest}</p></li>
+              {steps.map(({ n, t, d }) => (
+                <li key={n}><span aria-hidden="true">0{n}</span><div><h3>{t}</h3><p>{d}</p></div></li>
               ))}
             </ol>
-            <PedirLink status={status} label="Sumate al grupo" measure />
+            <PedirLink status={status} measure />
           </div>
+        </div>
+      </section>
+
+      <section className="fila madre" aria-labelledby="madre">
+        <div className="madre__texto">
+          <div>
+            <p className="medio">NUESTRA <b>MASA MADRE</b></p>
+            <h2 className="titulo" id="madre">La reina<br />madre</h2>
+          </div>
+          <div className="principal">
+            <p><b>Harina, agua y tiempo.</b> Está viva, la alimentamos y es la que hace crecer cada pan.</p>
+            <p>De ella salen la miga, el sabor y el aroma. No se la puede apurar: el tiempo y la paciencia hacen el resto.</p>
+          </div>
+          <p className="medio madre__cierre">ASÍ DE SIMPLE. <b>COMO EL PAN.</b></p>
+        </div>
+        <div className="foto aparece">
+          <Image src={`${IMG}/landing-masa-madre.jpg`} alt="Masa madre estirándose en hilos al levantar la tapa del frasco" fill sizes="(min-width: 861px) 42vw, 100vw" />
         </div>
       </section>
 
@@ -104,7 +138,7 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
           <h2 className="titulo titulo--2" id="ig">Seguinos en Instagram</h2>
           <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@brot.74</a>
         </div>
-        <div className="ig__fotos">
+        <div className="ig__fotos aparece">
           {INSTAGRAM_PHOTOS.map((photo) => (
             <a key={photo.src} href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
               <Image {...photo} alt={photo.alt} sizes="(min-width: 861px) 19vw, 50vw" />

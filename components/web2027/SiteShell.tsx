@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import "./web2027.css";
 import { web2027Fonts } from "./fonts";
 import type { PedirStatus } from "./PedirLink";
+import PedirBar from "./PedirBar";
+import RevealOnScroll from "./RevealOnScroll";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 
@@ -13,6 +15,8 @@ export default function SiteShell({ page, status, children }: { page: "home" | "
       <SiteHeader page={page} status={status} />
       <main>{children}</main>
       <SiteFooter page={page} />
+      <PedirBar status={status} measure={page === "home"} />
+      <RevealOnScroll />
     </div>
   );
 }
