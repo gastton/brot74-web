@@ -15,7 +15,7 @@ export default function SiteHeader({ page, status }: { page: "home" | "productos
   return (
     <>
       <div className="franja">
-        <span className="solo-ancho">Horneamos por pedido. </span>Entregas en Zona norte y Zona sur
+        <span className="solo-ancho">Horneamos por pedido. Entregas: </span>Zona norte, sábados · Zona sur, miércoles de 17 a 20
       </div>
       <header className="cab" id="inicio">
         <Link className="cab__logo" href={isHome ? "#inicio" : "/"} aria-label="BROT 74, inicio">
