@@ -151,7 +151,7 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   .w27 .pasos li{padding:10px 0}
   .w27 .pedir__texto br{display:none}
 }
-/* notebooks con poca altura: "Pedí tu BROT" se ve sin hacer scroll */
+/* notebooks con poca altura: "Pedí por WhatsApp" se ve sin hacer scroll */
 @media (min-width:861px) and (max-height:760px){
   .w27 .cab{padding-block:4px}
   .w27 .hero__texto{padding-block:36px 32px;gap:20px}

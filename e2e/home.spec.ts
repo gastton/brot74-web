@@ -12,10 +12,10 @@ test("la home carga y muestra la portada", async ({ page }) => {
   await expect(page.locator(".hero .medio")).toHaveText("MICROPANADERÍA DE MASA MADRE");
 });
 
-test("el botón 'Pedí tu BROT' de la portada lleva a /grupo", async ({ page }) => {
+test("el botón 'Pedí por WhatsApp' de la portada lleva a /grupo", async ({ page }) => {
   await page.goto("/");
 
-  const cta = page.locator(".hero").getByRole("link", { name: "Pedí tu BROT" });
+  const cta = page.locator(".hero").getByRole("link", { name: "Pedí por WhatsApp" });
   await expect(cta).toHaveAttribute("href", "/grupo");
   await cta.click();
   await expect(page).toHaveURL(/\/grupo$/);
@@ -27,7 +27,7 @@ test("con pedidos online apagado, la landing cuenta el pedido por el grupo", asy
   await expect(page.getByText(/Elegí tu BROT|Tu próximo BROT/)).toHaveCount(0);
   await expect(page.locator(".pasos li")).toHaveCount(4);
   await expect(page.locator("#pedir")).toContainText("Pedí por privado");
-  await expect(page.locator("#pedir").getByRole("link", { name: "Pedí tu BROT" })).toHaveAttribute("href", "/grupo");
+  await expect(page.locator("#pedir").getByRole("link", { name: "Pedí por WhatsApp" })).toHaveAttribute("href", "/grupo");
 });
 
 test("el pie de la landing muestra la localidad y el Instagram", async ({ page }) => {
@@ -56,7 +56,7 @@ test("/productos lleva a /grupo y sus links vuelven a las secciones de la landin
   await page.goto("/productos");
 
   await expect(page.getByRole("heading", { level: 1, name: /Lo que sale\s*del horno/i })).toBeVisible();
-  await expect(page.locator(".cierre").getByRole("link", { name: "Pedí tu BROT" })).toHaveAttribute("href", "/grupo");
+  await expect(page.locator(".cierre").getByRole("link", { name: "Pedí por WhatsApp" })).toHaveAttribute("href", "/grupo");
   await page.locator("#menu").getByRole("link", { name: "Por qué BROT 74" }).click();
   await expect(page).toHaveURL(/\/#nombre$/);
   await expect(page.locator("#nombre")).toBeInViewport();
@@ -92,7 +92,7 @@ test("en celular la barra de pedir aparece solo si no hay otro botón a la vista
   await page.locator("#nombre").scrollIntoViewIfNeeded();
   await page.locator(".tres").scrollIntoViewIfNeeded();
   await expect(bar).toBeVisible();
-  await expect(bar.getByRole("link", { name: "Pedí tu BROT" })).toHaveAttribute("href", "/grupo");
+  await expect(bar.getByRole("link", { name: "Pedí por WhatsApp" })).toHaveAttribute("href", "/grupo");
   await page.locator("#pedir .boton").scrollIntoViewIfNeeded();
   await expect(bar).toBeHidden();
 });
