@@ -91,7 +91,8 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .w27 .tres a{display:inline-block;margin-top:12px;padding:8px 0}
 .w27 .tres p{margin-top:20px;max-width:21em;font-size:var(--t-principal);color:var(--texto-suave)}
 .w27 .madre{grid-template-columns:var(--col-b) var(--col-a)}
-.w27 .madre .foto{min-height:59.4vw}          /* la foto entera: 768 × 1095 */
+.w27 .madre .foto{min-height:41.34vw}         /* igual de alta que .nombre; corta el frasco debajo de la boca */
+.w27 .madre .foto img{object-position:50% 0}
 .w27 .madre__texto{padding:80px var(--borde);display:flex;flex-direction:column;gap:32px}
 .w27 .madre__texto .medio{margin-bottom:14px}
 .w27 .madre__texto .principal{max-width:29em;display:flex;flex-direction:column;gap:16px;text-wrap:pretty}
@@ -243,7 +244,7 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   .w27 .tres p{margin-top:16px}
   .w27 .madre{grid-template-columns:minmax(0,1fr)}
   .w27 .madre__texto{padding:64px 24px 48px;gap:28px}
-  .w27 .madre .foto{min-height:0;aspect-ratio:768/1095}
+  .w27 .madre .foto{min-height:0;aspect-ratio:1}
   .w27 .pedir .foto{order:2;min-height:0;aspect-ratio:481/590}
   .w27 .pedir__texto{padding:64px 24px 64px;gap:24px}
   .w27 .pedir__texto .medio{margin-bottom:16px}
