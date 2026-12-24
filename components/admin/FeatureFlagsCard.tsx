@@ -11,7 +11,7 @@ const FLAGS: { key: FeatureFlagKey; label: string; on: string; off: string }[] =
     key: "onlineOrders",
     label: "Pedidos online",
     on: "Prendido: la landing lleva a \"Elegí tu BROT\" para pedir online por fecha.",
-    off: "Apagado: la landing lleva al grupo de WhatsApp de cada zona.",
+    off: "Apagado: la landing lleva al grupo de WhatsApp.",
   },
   {
     key: "mpCheckout",

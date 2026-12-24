@@ -5,6 +5,7 @@ import JoinGroupLink from "@/components/JoinGroupLink";
 import { INSTAGRAM_URL } from "@/components/web2027/links";
 import Web2027 from "@/components/web2027/Web2027";
 import { getGroupInviteUrls, type GroupZone } from "@/lib/whatsappGroup";
+import { ZONA_SUR_VISIBLE } from "@/lib/zones";
 
 // Link único para compartir el grupo de WhatsApp con vista previa propia.
 // No agregar un redirect del servidor a chat.whatsapp.com: el bot de WhatsApp
@@ -43,14 +44,17 @@ const HOW_IT_WORKS = [
 ];
 
 // v75: un grupo por zona. Sin link de una zona, su fila queda en gris con
-// "Muy pronto"; sin ningún link, el texto de Instagram.
+// "Muy pronto"; sin ningún link, el texto de Instagram. Zona sur se muestra u
+// oculta desde lib/zones.ts.
 // v82 · Web 2027: una columna pensada para el celular, sin menú ni pie (se llega
 // desde un link de WhatsApp). Referencia: _design/design_cambios_v82/pantallas_actualizadas/grupo.html.
 export default function GrupoPage() {
   const inviteUrls = getGroupInviteUrls();
   const zones: { zone: GroupZone; name: string; localities: string; href: string | null }[] = [
     { zone: "norte", name: "Zona norte", localities: "Mendiolaza\u00a0/ Villa Allende", href: inviteUrls.norte },
-    { zone: "sur", name: "Zona sur", localities: "Alta Gracia\u00a0/ RP C45", href: inviteUrls.sur },
+    ...(ZONA_SUR_VISIBLE
+      ? [{ zone: "sur" as const, name: "Zona sur", localities: "Alta Gracia\u00a0/ RP C45", href: inviteUrls.sur }]
+      : []),
   ];
   const anyInvite = zones.some(({ href }) => href);
 
@@ -65,7 +69,7 @@ export default function GrupoPage() {
 
         {anyInvite ? (
           <>
-            <h2 className="medio">ELEGÍ <b>TU ZONA</b></h2>
+            <h2 className="medio">{ZONA_SUR_VISIBLE ? <>ELEGÍ <b>TU ZONA</b></> : <>ZONA <b>DE ENTREGA</b></>}</h2>
             <ul className="zonas">
               {zones.map(({ zone, name, localities, href }) => (
                 <li key={zone} className={href ? "zona" : "zona zona--pronto"}>

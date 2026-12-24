@@ -27,6 +27,9 @@ test("con pedidos online apagado, la landing cuenta el pedido por el grupo", asy
   await expect(page.getByText(/Elegí tu BROT|Tu próximo BROT/)).toHaveCount(0);
   await expect(page.locator(".pasos li")).toHaveCount(4);
   await expect(page.locator("#pedir")).toContainText("Pedí por privado");
+  // Zona sur está oculta hasta nuevo aviso (lib/zones.ts).
+  await expect(page.locator("#pedir .medio")).toHaveText("ZONA NORTE");
+  await expect(page.getByText(/zona sur|norte y sur/i)).toHaveCount(0);
   await expect(page.locator("#pedir").getByRole("link", { name: "Pedí por WhatsApp" })).toHaveAttribute("href", "/grupo");
 });
 

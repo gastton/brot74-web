@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { GROUP_STEPS, howItWorksSteps } from "@/lib/howItWorks";
+import { ZONA_SUR_VISIBLE } from "@/lib/zones";
 import { INSTAGRAM_URL } from "@/components/web2027/links";
 import PedirLink, { type PedirStatus } from "@/components/web2027/PedirLink";
 import SiteShell from "@/components/web2027/SiteShell";
@@ -101,7 +102,7 @@ export default function HomeLanding({ status, mpCheckout }: { status: LandingSta
         </div>
         <div className="pedir__texto">
           <div>
-            <p className="medio">ZONA NORTE · ZONA SUR</p>
+            <p className="medio">ZONA NORTE{ZONA_SUR_VISIBLE && " · ZONA SUR"}</p>
             <h2 className="titulo">Cómo <br />pedir</h2>
           </div>
           <div>

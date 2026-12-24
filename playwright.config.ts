@@ -16,9 +16,8 @@ export default defineConfig({
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
-    // v75: solo el grupo de Zona norte; el de sur vacío (aunque esté en el entorno local),
-    // así /grupo muestra Zona sur "Muy pronto".
-    env: { WHATSAPP_GROUP_INVITE_URL: "https://chat.whatsapp.com/E2E", WHATSAPP_GROUP_INVITE_URL_SUR: "" },
+    // Con los dos links cargados, así /grupo prueba que Zona sur queda oculta igual (lib/zones.ts).
+    env: { WHATSAPP_GROUP_INVITE_URL: "https://chat.whatsapp.com/E2E", WHATSAPP_GROUP_INVITE_URL_SUR: "https://chat.whatsapp.com/E2ESUR" },
   },
   use: {
     baseURL: "http://localhost:3000",
