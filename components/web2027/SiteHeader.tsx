@@ -38,10 +38,18 @@ export default function SiteHeader({ page, status }: { page: "home" | "productos
       last = y;
     };
     // Se llegó con un ancla en la dirección (por ejemplo, desde /productos).
-    if (window.location.hash) goToAnchor(window.location.hash);
+    // Al cargar la página directo en el ancla, a veces queda arriba de todo: se la lleva.
+    const { hash } = window.location;
+    if (hash) goToAnchor(hash);
+    const anchorTimer = hash
+      ? window.setTimeout(() => {
+          if (window.scrollY === 0) document.getElementById(hash.slice(1))?.scrollIntoView();
+        }, 200)
+      : undefined;
     document.addEventListener("click", onClick);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
+      window.clearTimeout(anchorTimer);
       document.removeEventListener("click", onClick);
       window.removeEventListener("scroll", onScroll);
     };

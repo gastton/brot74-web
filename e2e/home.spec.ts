@@ -108,3 +108,9 @@ test("en celular la barra de pedir aparece solo si no hay otro botón a la vista
   await page.locator("#pedir .boton").scrollIntoViewIfNeeded();
   await expect(bar).toBeHidden();
 });
+
+test("al abrir la landing directo en un ancla, llega a la sección", async ({ page }) => {
+  await page.goto("/#pedir");
+
+  await expect(page.locator("#pedir")).toBeInViewport({ ratio: 0.5 });
+});
