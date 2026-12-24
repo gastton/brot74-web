@@ -3,8 +3,8 @@ import PedirLink, { type PedirStatus } from "@/components/web2027/PedirLink";
 import SiteShell from "@/components/web2027/SiteShell";
 import { FLOUR_LABELS, FLOUR_TYPES, flourLevel, type FlourType } from "@/lib/flourType";
 
-// v81 · /productos 2027: catálogo fijo con los productos y las fotos del admin.
-// Referencia: _design/design_cambios_v81/pantallas_actualizadas/productos.html.
+// v82 · /productos 2027: catálogo fijo con los productos y las fotos del admin.
+// Referencia: _design/design_cambios_v82/pantallas_actualizadas/productos.html.
 export interface ProductoEditorial {
   id: number;
   name: string;

@@ -1,5 +1,5 @@
-/* v81 · Web 2027: landing, /productos y /grupo (Anton e Inter, crema, navy y bermellón).
-   Conversión de _design/design_cambios_v81/pantallas_actualizadas/styles.css.
+/* v82 · Web 2027: landing, /productos y /grupo (Anton e Inter, crema, navy y bermellón).
+   Conversión de _design/design_cambios_v82/pantallas_actualizadas/styles.css.
    Todo cuelga de .w27 (components/web2027/Web2027.tsx) para no pisar el flujo
    de pedidos, /admin ni /como-se-hizo, que siguen con globals.css. */
 body:has(.w27){background:#f2ece0}
@@ -86,10 +86,10 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 
 /* tres datos cortos: el respiro antes de Cómo pedir */
 .w27 .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-.w27 .tres div{padding:56px 32px 64px var(--borde)}
+.w27 .tres div{padding:36px 32px 36px var(--borde)}
 .w27 .tres div+div{border-left:1px solid var(--linea)}
-.w27 .tres a{display:inline-block;margin-top:12px;padding:8px 0}
-.w27 .tres p{margin-top:20px;max-width:21em;font-size:var(--t-principal);color:var(--texto-suave)}
+.w27 .tres a{display:inline-block;margin-top:4px;padding:8px 0}
+.w27 .tres p{margin-top:12px;max-width:21em;font-size:var(--t-principal);color:var(--texto-suave)}
 .w27 .madre{grid-template-columns:var(--col-b) var(--col-a)}
 .w27 .madre .foto{min-height:41.34vw}         /* igual de alta que .nombre; corta el frasco debajo de la boca */
 .w27 .madre .foto img{object-position:50% 0}
@@ -168,16 +168,20 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .w27 .funciona b{font-weight:600;color:var(--navy)}
 
 /* pie */
-.w27 .pie{border-top:1px solid var(--linea);padding:112px var(--borde) 28px}
-.w27 .pie__cols{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:48px 64px;font-size:var(--t-chico);color:var(--texto-suave)}
+/* rebanadas sueltas arriba, cortadas por los bordes; la frase va abajo, nunca encima (guía de marca).
+   Si cambia el alto de la franja, ajustar también el padding-top. */
+.w27 .pie{border-top:1px solid var(--linea);padding:436px var(--borde) 28px;background:url(/assets/web-2027/img/rebanadas-sueltas.png) 50% 0/auto 360px repeat-x}
+.w27 .pie__cols{display:grid;grid-template-columns:1fr auto auto auto;gap:48px clamp(40px,5vw,88px);font-size:var(--t-chico);color:var(--texto-suave)}
 .w27 .pie__cols .titulo,.w27 .pie__cols b{color:var(--navy)}
+.w27 .pie__cols .titulo{font-size:clamp(56px,5.6vw,96px)}
 .w27 .pie__cols b{display:block;margin-bottom:8px;font-weight:600}
 .w27 .pie__cols a{display:block;width:fit-content;padding:8px 0;text-decoration:none}
 .w27 .pie__cols a:hover{text-decoration:underline}
-.w27 .pie__legal{display:flex;justify-content:space-between;gap:8px 32px;margin-top:88px;padding-top:20px;border-top:1px solid var(--linea);font-size:var(--t-letra);color:var(--texto-suave)}
+.w27 .pie__legal{display:flex;justify-content:space-between;gap:8px 32px;margin-top:72px;padding-top:20px;border-top:1px solid var(--linea);font-size:var(--t-letra);color:var(--texto-suave)}
 
 @media (max-width:1100px){
   .w27 .panes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .w27 .pie{padding-top:356px;background-size:auto 300px}
   .w27 .pie__cols{grid-template-columns:repeat(3,1fr)}
   .w27 .pie__cols .titulo{grid-column:1/-1}
 }
@@ -265,9 +269,9 @@ html:has(.w27){scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   .w27 .panes__cab{padding:56px 24px 36px}
   .w27 .panes{padding-bottom:72px}
   .w27 .cierre{padding:64px 24px}
-  .w27 .pie{padding:64px 24px 96px}
+  .w27 .pie{padding:284px 24px 96px;background-size:auto 240px;background-position:-505px 0}
   .w27 .pie__cols{grid-template-columns:auto auto;justify-content:space-between;gap:16px}
-  .w27 .pie__cols .titulo{margin-bottom:16px}
+  .w27 .pie__cols .titulo{margin-bottom:16px;font-size:clamp(46px,14.4vw,64px)}
   .w27 .pie__cols a{padding:11px 0}
   .w27 .pie__cols .solo-ancho{display:none}
   .w27 .pie__legal{margin-top:48px;padding-top:16px}

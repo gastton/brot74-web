@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 /**
- * Landing y /productos de la web 2027 (v81), con "Pedidos online" apagado
+ * Landing y /productos de la web 2027 (v82), con "Pedidos online" apagado
  * (default, sin fila en la base): todos los botones de pedir llevan a /grupo.
  * El flujo de fechas sigue andando por URL (lo usa checkout-mp.spec.ts).
  */

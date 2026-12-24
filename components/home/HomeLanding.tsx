@@ -18,7 +18,7 @@ const INSTAGRAM_PHOTOS = [
   { src: `${IMG}/ig-5-pandulce.jpg`, alt: "Porción de pan dulce en un plato", width: 900, height: 900 },
 ];
 
-// v81 · Landing 2027. Referencia: _design/design_cambios_v81/pantallas_actualizadas/landing.html.
+// v82 · Landing 2027. Referencia: _design/design_cambios_v82/pantallas_actualizadas/landing.html.
 export default function HomeLanding({ status, mpCheckout }: { status: LandingStatus; mpCheckout: boolean }) {
   // Con "Pedidos online" prendido los pasos son los del flujo de fechas.
   const steps = status.onlineOrders ? howItWorksSteps(mpCheckout) : GROUP_STEPS;

@@ -44,8 +44,8 @@ const HOW_IT_WORKS = [
 
 // v75: un grupo por zona. Sin link de una zona, su fila queda en gris con
 // "Muy pronto"; sin ningún link, el texto de Instagram.
-// v81 · Web 2027: una columna pensada para el celular, sin menú ni pie (se llega
-// desde un link de WhatsApp). Referencia: _design/design_cambios_v81/pantallas_actualizadas/grupo.html.
+// v82 · Web 2027: una columna pensada para el celular, sin menú ni pie (se llega
+// desde un link de WhatsApp). Referencia: _design/design_cambios_v82/pantallas_actualizadas/grupo.html.
 export default function GrupoPage() {
   const inviteUrls = getGroupInviteUrls();
   const zones: { zone: GroupZone; name: string; localities: string; href: string | null }[] = [
