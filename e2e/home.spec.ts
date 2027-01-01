@@ -119,8 +119,11 @@ test("subiendo muy despacio, el encabezado también vuelve", async ({ page }) =>
   await page.goto("/");
   const header = page.locator("header.cab");
 
-  await page.mouse.wheel(0, 1200);
-  await expect(header).toHaveClass(/oculta/);
+  // Se repite el gesto: el primero puede llegar antes de que hidrate la página.
+  await expect(async () => {
+    await page.mouse.wheel(0, 600);
+    await expect(header).toHaveClass(/oculta/, { timeout: 600 });
+  }).toPass();
   for (let i = 0; i < 10; i++) {
     await page.evaluate(() => new Promise((resolve) => {
       window.scrollBy({ top: -2, behavior: "instant" });
