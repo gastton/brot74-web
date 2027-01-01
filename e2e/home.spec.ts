@@ -114,3 +114,18 @@ test("al abrir la landing directo en un ancla, llega a la sección", async ({ pa
 
   await expect(page.locator("#pedir")).toBeInViewport({ ratio: 0.5 });
 });
+
+test("subiendo muy despacio, el encabezado también vuelve", async ({ page }) => {
+  await page.goto("/");
+  const header = page.locator("header.cab");
+
+  await page.mouse.wheel(0, 1200);
+  await expect(header).toHaveClass(/oculta/);
+  for (let i = 0; i < 10; i++) {
+    await page.evaluate(() => new Promise((resolve) => {
+      window.scrollBy({ top: -2, behavior: "instant" });
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    }));
+  }
+  await expect(header).not.toHaveClass(/oculta/);
+});

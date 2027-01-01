@@ -31,10 +31,11 @@ export default function SiteHeader({ page, status }: { page: "home" | "productos
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      if (Date.now() > quietUntil.current) {
-        if (y < 200 || y < last - 4) setHidden(false);
-        else if (y > last + 4) setHidden(true);
-      }
+      const quiet = Date.now() <= quietUntil.current;
+      if (!quiet && y < 200) setHidden(false);
+      // Hasta pasar los 4px se conserva la referencia, así un movimiento lento también suma.
+      if (!quiet && Math.abs(y - last) <= 4) return;
+      if (!quiet && y >= 200) setHidden(y > last);
       last = y;
     };
     // Se llegó con un ancla en la dirección (por ejemplo, desde /productos).
