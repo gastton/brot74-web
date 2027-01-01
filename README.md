@@ -67,7 +67,7 @@ El build de producción corre `prisma migrate deploy` (ver [Scripts](#scripts)),
 | `MP_WEBHOOK_SECRET` | "Firma secreta" de Webhooks de la aplicación de MP, para validar el `x-signature` de los avisos |
 | `NEXT_PUBLIC_ALIAS` / `NEXT_PUBLIC_CVU` / `NEXT_PUBLIC_CUIT` / `NEXT_PUBLIC_TITULAR` | Datos de la cuenta bancaria mostrados en el checkout por transferencia |
 | `WHATSAPP_GROUP_INVITE_URL` | Link de invitación al grupo de WhatsApp de Zona norte (`https://chat.whatsapp.com/…`) para `/grupo` |
-| `WHATSAPP_GROUP_INVITE_URL_SUR` | Link de invitación al grupo de WhatsApp de Zona sur. Vacío: `/grupo` muestra Zona sur "Muy pronto" |
+| `WHATSAPP_GROUP_INVITE_URL_SUR` | Link de invitación al grupo de WhatsApp de Zona sur. Hoy no se usa: Zona sur está oculta (`lib/zones.ts`) |
 | `NEXT_PUBLIC_WHATSAPP` | Número de WhatsApp mostrado en el sitio |
 | `NEXT_PUBLIC_BASE_URL` | URL base del sitio |
 

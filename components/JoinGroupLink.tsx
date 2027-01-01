@@ -11,7 +11,7 @@ export default function JoinGroupLink({ href, zone, zoneName }: { href: string; 
       href={href}
       rel="noopener"
       onClick={() => track("grupo_join_click", { zona: zone })}
-      className="gbtn"
+      className="boton boton--zona"
       aria-label={`Unirme al grupo de ${zoneName}`}
     >
       <WhatsAppIcon size={20} />

@@ -1,8 +1,11 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
-import { Fragment } from "react";
+import Link from "next/link";
 import JoinGroupLink from "@/components/JoinGroupLink";
+import { INSTAGRAM_URL } from "@/components/web2027/links";
+import Web2027 from "@/components/web2027/Web2027";
 import { getGroupInviteUrls, type GroupZone } from "@/lib/whatsappGroup";
+import { ZONA_SUR_VISIBLE } from "@/lib/zones";
 
 // Link único para compartir el grupo de WhatsApp con vista previa propia.
 // No agregar un redirect del servidor a chat.whatsapp.com: el bot de WhatsApp
@@ -31,94 +34,68 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = { themeColor: "#1f3a5f" };
+
 const HOW_IT_WORKS = [
-  "Cada semana aviso en el grupo qué panes salen en la tanda.",
-  "Pedís por privado, hasta la fecha límite de cada tanda.",
-  "Pagás por transferencia. Cuando se acredita, te aviso que tu pedido está reservado.",
-  "Retirás tu pan o te lo llevo.",
+  { lead: "Cada semana aviso", rest: " en el grupo qué panes salen en la tanda." },
+  { lead: "Pedís por privado", rest: ", hasta la fecha límite de cada tanda." },
+  { lead: "Pagás por transferencia.", rest: " Cuando se acredita, te aviso que tu pedido está reservado." },
+  { lead: "Retirás tu pan", rest: " o te lo llevo." },
 ];
 
 // v75: un grupo por zona. Sin link de una zona, su fila queda en gris con
-// "Muy pronto"; sin ningún link, el texto de Instagram.
+// "Muy pronto"; sin ningún link, el texto de Instagram. Zona sur se muestra u
+// oculta desde lib/zones.ts.
+// v82 · Web 2027: una columna pensada para el celular, sin menú ni pie (se llega
+// desde un link de WhatsApp). Referencia: _design/design_cambios_v82/pantallas_actualizadas/grupo.html.
 export default function GrupoPage() {
   const inviteUrls = getGroupInviteUrls();
   const zones: { zone: GroupZone; name: string; localities: string; href: string | null }[] = [
-    { zone: "norte", name: "Zona norte", localities: "Mendiolaza / Villa Allende", href: inviteUrls.norte },
-    { zone: "sur", name: "Zona sur", localities: "O'Higgins 5000-6000 / Alta Gracia / RP C45", href: inviteUrls.sur },
+    { zone: "norte", name: "Zona norte", localities: "Mendiolaza\u00a0/ Villa Allende", href: inviteUrls.norte },
+    ...(ZONA_SUR_VISIBLE
+      ? [{ zone: "sur" as const, name: "Zona sur", localities: "Alta Gracia\u00a0/ RP C45", href: inviteUrls.sur }]
+      : []),
   ];
   const anyInvite = zones.some(({ href }) => href);
 
   return (
-    <main className="min-h-screen bg-white flex justify-center">
-      <div className="w-full max-w-[480px] px-5 pt-[18px] pb-[30px]">
-        <div className="pb-[30px]">
-          <Image
-            src="/assets/logo-sello-mono-navy-transparente.png"
-            alt="BROT 74"
-            width={2400}
-            height={2400}
-            sizes="96px"
-            priority
-            style={{ width: "96px", height: "auto", display: "block" }}
-          />
-
-          <h1 className="brot-h" style={{ fontSize: "44px", marginTop: "18px" }}>
-            Sumate al grupo de <span className="text-amber whitespace-nowrap">BROT 74</span>
-          </h1>
-
-          <p className="text-[16px] leading-[1.5] text-stone mt-[14px] mb-0">
-            Panes sin conservantes ni aditivos. <span className="whitespace-nowrap">Preventa semanal.</span>
-          </p>
-
-          <h2 className="brot-mlabel brot-mlabel-amber mt-[22px] mb-0">Cómo funciona</h2>
-          <ol className="list-none m-0 p-0 mt-[6px]">
-            {HOW_IT_WORKS.map((item, i) => (
-              <li
-                key={item}
-                className="flex gap-3 py-[14px] text-[16px] leading-[1.4] text-navy"
-                style={{ borderBottom: i < HOW_IT_WORKS.length - 1 ? "var(--brot-hair-soft)" : undefined }}
-              >
-                <span className="flex-none w-3 text-amber-ink font-medium" aria-hidden="true">{i + 1}</span>
-                {item}
-              </li>
-            ))}
-          </ol>
-        </div>
+    <Web2027>
+      <main className="grupo">
+        <Link className="grupo__logo" href="/" aria-label="BROT 74, ir a la web">
+          <Image src="/assets/web-2027/logo/logo-horizontal-navy.svg" alt="BROT 74" width={2637} height={1520} loading="eager" unoptimized />
+        </Link>
+        <h1 className="titulo">Sumate<br />al grupo</h1>
+        <p className="principal">Panes sin conservantes ni aditivos. Preventa semanal.</p>
 
         {anyInvite ? (
           <>
-            <h2 className="brot-mlabel brot-mlabel-amber mt-0 mb-0">Elegí tu zona</h2>
-            <ul className="gzl">
-              {zones.map(({ zone, name, localities, href }) => {
-                return (
-                  <li key={zone} className={href ? "gz" : "gz off"}>
-                    <div>
-                      <span className="zb">{name}</span>
-                      <div className="zl">
-                        {localities.split(" / ").map((place, i) => (
-                          <Fragment key={place}>
-                            {i > 0 && " / "}
-                            <span>{place}</span>
-                          </Fragment>
-                        ))}
-                      </div>
-                    </div>
-                    {href ? <JoinGroupLink href={href} zone={zone} zoneName={name} /> : <span className="gsoon2">Muy pronto</span>}
-                  </li>
-                );
-              })}
+            <h2 className="medio">{ZONA_SUR_VISIBLE ? <>ELEGÍ <b>TU ZONA</b></> : <>ZONA <b>DE ENTREGA</b></>}</h2>
+            <ul className="zonas">
+              {zones.map(({ zone, name, localities, href }) => (
+                <li key={zone} className={href ? "zona" : "zona zona--pronto"}>
+                  <div>
+                    <h3>{name}</h3>
+                    <p>{localities}</p>
+                  </div>
+                  {href ? <JoinGroupLink href={href} zone={zone} zoneName={name} /> : <span className="zona__pronto">Muy pronto</span>}
+                </li>
+              ))}
             </ul>
-            <p className="text-center text-[14px] leading-[1.4] text-stone mt-[16px] mb-0">
-              Solo escribo yo. Podés salir cuando quieras.
-            </p>
+            <p className="grupo__nota">Solo escribo yo. Podés salir cuando quieras.</p>
           </>
         ) : (
-          <p className="text-center text-[16px] leading-[1.5] text-navy m-0">
-            Escribinos por Instagram{" "}
-            <a href="https://www.instagram.com/brot.74" className="underline" rel="noopener">@brot.74</a> para sumarte.
+          <p className="principal">
+            Escribinos por Instagram <a href={INSTAGRAM_URL} rel="noopener">@brot.74</a> para sumarte.
           </p>
         )}
-      </div>
-    </main>
+
+        <h2 className="medio">CÓMO <b>FUNCIONA</b></h2>
+        <ol className="funciona">
+          {HOW_IT_WORKS.map(({ lead, rest }, i) => (
+            <li key={lead}><span aria-hidden="true">0{i + 1}</span><p><b>{lead}</b>{rest}</p></li>
+          ))}
+        </ol>
+      </main>
+    </Web2027>
   );
 }

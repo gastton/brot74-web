@@ -497,12 +497,9 @@ function HomeContent({ landingStatus, mpCheckout }: { landingStatus: LandingStat
   }
 
   /* ─── HOME VIEW ──────────────────────────────────────────── */
-  // BRT-136: landing pública nueva (v31) — reemplaza el stack de
-  // secciones de BRT-130/135 entero. El CTA "Elegí tu BROT" del rail
-  // fijo dispara la misma navegación de siempre (mismo buildFlowUrl de
-  // BRT-95), sin cambios de comportamiento del flujo de pedido.
-  const goToSlots = () => router.push(buildFlowUrl({ step: "slots" }));
-  return <HomeLanding onReservar={goToSlots} status={landingStatus} mpCheckout={mpCheckout} />;
+  // v77: el botón de pedir es un link (components/web2027/PedirLink.tsx): a /grupo
+  // o, con "Pedidos online" prendido, a /?step=slots.
+  return <HomeLanding status={landingStatus} mpCheckout={mpCheckout} />;
 }
 
 // useSearchParams() exige un límite Suspense (BRT-95) — mismo patrón que ya
