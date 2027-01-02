@@ -26,10 +26,10 @@ const jost = Jost({
 export const metadata: Metadata = {
   metadataBase: new URL("https://brot74.com"),
   title: "BROT 74",
-  description: "Pan Artesanal",
+  description: "Micropanadería de masa madre en Mendiolaza, Córdoba",
   openGraph: {
     title: "BROT 74",
-    description: "Pan Artesanal",
+    description: "Micropanadería de masa madre en Mendiolaza, Córdoba",
     url: "/",
     siteName: "BROT 74",
     locale: "es_AR",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "BROT 74",
-    description: "Pan Artesanal",
+    description: "Micropanadería de masa madre en Mendiolaza, Córdoba",
   },
 };
 
