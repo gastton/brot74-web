@@ -21,20 +21,30 @@ test("/grupo responde 200 sin redirect y con su propia vista previa", async ({ p
 test("/grupo tiene el botón al grupo de Zona norte y no muestra Zona sur", async ({ page }) => {
   await page.goto("/grupo");
 
-  await expect(page.getByRole("heading", { name: "Zona de entrega" })).toBeVisible();
+  await expect(page.getByText("Entregas en Mendiolaza y Villa Allende.")).toBeVisible();
   await expect(page.getByRole("link", { name: "Unirme al grupo de Zona norte" })).toHaveAttribute(
     "href",
     "https://chat.whatsapp.com/E2E"
   );
   await expect(page.getByRole("link", { name: "Unirme al grupo de Zona sur" })).toHaveCount(0);
-  await expect(page.locator(".zona")).toHaveCount(1);
+  await expect(page.locator(".zona")).toHaveCount(0);
   await expect(page.getByText(/zona sur|alta gracia/i)).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Ver panes y hacer un pedido" })).toHaveCount(0);
 });
 
-// v76: quien llega desde "Pedí por WhatsApp" viene a unirse: la zona va antes de "Cómo funciona".
-test("/grupo muestra la zona antes de 'Cómo funciona'", async ({ page }) => {
+// v76: quien llega desde "Pedí por WhatsApp" viene a unirse: el botón va antes de los pasos
+// y se ve sin scrollear, también en un celular chico.
+test("/grupo muestra el botón sin scrollear y antes de los cuatro pasos", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
   await page.goto("/grupo");
 
-  await expect(page.getByRole("heading", { level: 2 })).toHaveText(["ZONA DE ENTREGA", "CÓMO FUNCIONA"]);
+  const boton = page.getByRole("link", { name: "Unirme al grupo de Zona norte" });
+  await expect(boton).toHaveText("Unirme al grupo");
+  await expect(boton).toBeInViewport({ ratio: 1 });
+
+  const pasos = page.getByRole("list", { name: "Cómo funciona" });
+  await expect(pasos.getByRole("listitem")).toHaveCount(4);
+  await expect(pasos.getByRole("listitem").last()).toHaveText("Te llevo tu pan o lo pasás a buscar.");
+  const [b, p] = [await boton.boundingBox(), await pasos.boundingBox()];
+  expect(b!.y + b!.height).toBeLessThan(p!.y);
 });

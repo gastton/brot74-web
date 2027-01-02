@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import JoinGroupLink from "@/components/JoinGroupLink";
+import { GlifoAviso, GlifoEntrega, GlifoPago, GlifoPedido } from "@/components/web2027/GrupoGlifos";
 import { INSTAGRAM_URL } from "@/components/web2027/links";
 import Web2027 from "@/components/web2027/Web2027";
 import { getGroupInviteUrls, type GroupZone } from "@/lib/whatsappGroup";
@@ -36,18 +37,21 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#1f3a5f" };
 
+const NOTA = "Solo escribo yo. Podés salir cuando quieras.";
+
 const HOW_IT_WORKS = [
-  { lead: "Cada semana aviso", rest: " en el grupo qué panes salen en la tanda." },
-  { lead: "Pedís por privado", rest: ", hasta la fecha límite de cada tanda." },
-  { lead: "Pagás por transferencia.", rest: " Cuando se acredita, te aviso que tu pedido está reservado." },
-  { lead: "Retirás tu pan", rest: " o te lo llevo." },
+  { Glifo: GlifoAviso, lead: "Cada semana aviso", rest: " en el grupo qué panes salen en la tanda." },
+  { Glifo: GlifoPedido, lead: "Pedís por privado", rest: ", hasta la fecha límite de cada tanda." },
+  { Glifo: GlifoPago, lead: "Pagás por transferencia.", rest: " Cuando se acredita, te aviso que tu pedido está reservado." },
+  { Glifo: GlifoEntrega, lead: "Te llevo tu pan", rest: " o lo pasás a buscar." },
 ];
 
-// v75: un grupo por zona. Sin link de una zona, su fila queda en gris con
-// "Muy pronto"; sin ningún link, el texto de Instagram. Zona sur se muestra u
-// oculta desde lib/zones.ts.
-// v82 · Web 2027: una columna pensada para el celular, sin menú ni pie (se llega
-// desde un link de WhatsApp). Referencia: _design/design_cambios_v82/pantallas_actualizadas/grupo.html.
+// v75: un grupo por zona. Zona sur se muestra u oculta desde lib/zones.ts.
+// v84: con una sola zona, un botón a todo el ancho. Con las dos, la lista para
+// elegir (sin link, la fila queda en gris con "Muy pronto"). Sin ningún link,
+// el texto de Instagram.
+// Una columna pensada para el celular, sin menú ni pie (se llega desde un link
+// de WhatsApp). Referencia: _design/design_cambios_v84/pantallas_actualizadas/grupo.html.
 export default function GrupoPage() {
   const inviteUrls = getGroupInviteUrls();
   const zones: { zone: GroupZone; name: string; localities: string; href: string | null }[] = [
@@ -65,11 +69,18 @@ export default function GrupoPage() {
           <Image src="/assets/web-2027/logo/logo-horizontal-navy.svg" alt="BROT 74" width={2637} height={1520} loading="eager" unoptimized />
         </Link>
         <h1 className="titulo">Sumate<br />al grupo</h1>
-        <p className="principal">Panes sin conservantes ni aditivos. Preventa semanal.</p>
+        <p className="principal">
+          Pan de masa madre, por pedido.
+          {!ZONA_SUR_VISIBLE && <> Entregas en <b>Mendiolaza</b> y <b>Villa&nbsp;Allende</b>.</>}
+        </p>
 
-        {anyInvite ? (
+        {!anyInvite ? (
+          <p className="principal">
+            Escribinos por Instagram <a href={INSTAGRAM_URL} rel="noopener">@brot.74</a> para sumarte.
+          </p>
+        ) : ZONA_SUR_VISIBLE ? (
           <>
-            <h2 className="medio">{ZONA_SUR_VISIBLE ? <>ELEGÍ <b>TU ZONA</b></> : <>ZONA <b>DE ENTREGA</b></>}</h2>
+            <h2 className="medio">ELEGÍ <b>TU ZONA</b></h2>
             <ul className="zonas">
               {zones.map(({ zone, name, localities, href }) => (
                 <li key={zone} className={href ? "zona" : "zona zona--pronto"}>
@@ -81,18 +92,18 @@ export default function GrupoPage() {
                 </li>
               ))}
             </ul>
-            <p className="grupo__nota">Solo escribo yo. Podés salir cuando quieras.</p>
+            <p className="grupo__nota grupo__nota--zonas">{NOTA}</p>
           </>
         ) : (
-          <p className="principal">
-            Escribinos por Instagram <a href={INSTAGRAM_URL} rel="noopener">@brot.74</a> para sumarte.
-          </p>
+          <>
+            {inviteUrls.norte && <JoinGroupLink href={inviteUrls.norte} zone="norte" zoneName="Zona norte" ancho />}
+            <p className="grupo__nota">{NOTA}</p>
+          </>
         )}
 
-        <h2 className="medio">CÓMO <b>FUNCIONA</b></h2>
-        <ol className="funciona">
-          {HOW_IT_WORKS.map(({ lead, rest }, i) => (
-            <li key={lead}><span aria-hidden="true">0{i + 1}</span><p><b>{lead}</b>{rest}</p></li>
+        <ol className="funciona" aria-label="Cómo funciona">
+          {HOW_IT_WORKS.map(({ Glifo, lead, rest }) => (
+            <li key={lead}><Glifo /><p><b>{lead}</b>{rest}</p></li>
           ))}
         </ol>
       </main>
