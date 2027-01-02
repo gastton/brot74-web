@@ -132,3 +132,12 @@ test("subiendo muy despacio, el encabezado también vuelve", async ({ page }) =>
   }
   await expect(header).not.toHaveClass(/oculta/);
 });
+
+test("la landing tiene su vista previa al compartir el link", async ({ page }) => {
+  await page.goto("/");
+
+  const og = (property: string) => page.locator(`meta[property="og:${property}"]`);
+  await expect(og("description")).toHaveAttribute("content", "Micropanadería de masa madre en Mendiolaza, Córdoba");
+  await expect(og("image")).toHaveAttribute("content", /^https?:\/\/[^/]+\/opengraph-image/);
+  await expect(og("image:alt")).toHaveAttribute("content", /^BROT 74, pan de masa madre/);
+});
